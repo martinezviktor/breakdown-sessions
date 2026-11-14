@@ -406,6 +406,7 @@ li.playing .ep-num { color: var(--ink); }
 .nav { font-size: 14px; gap: 30px; }
 .eyebrow { font-size: 14px; }
 .footer { font-size: 13px; }
+.footer .legal { margin-top: 10px; font-size: 11px; letter-spacing: .12em; text-transform: none; }
 .tagline { font-size: 15px; margin-top: 12px; }
 
 /* Selector de idioma, en el pie. */
