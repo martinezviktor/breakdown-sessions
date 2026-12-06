@@ -25,6 +25,7 @@ const I18N = {
     s2Line: "Afinando para la Temporada 2",
     s2Soon: "Muy pronto",
     sessionNo: "Session n.º",
+    trailer: "Tráiler",
     loading: "Cargando episodios…",
     loadError: "No se pudieron cargar los episodios. Escúchalos en Spotify o Apple Podcasts.",
     released: "Publicado el",
@@ -52,6 +53,7 @@ const I18N = {
     s2Line: "Tuning up for Season 2",
     s2Soon: "Coming soon",
     sessionNo: "Session no.",
+    trailer: "Trailer",
     loading: "Loading episodes…",
     loadError: "Couldn't load the episodes. Listen on Spotify or Apple Podcasts.",
     released: "Released",
@@ -72,7 +74,7 @@ const I18N = {
     byline: "Hosted by Victor Martinez · New episodes every week",
   },
 };
-let lang = 'en';
+let lang = 'es';
 try {
   if (I18N[localStorage.getItem('lang')]) lang = localStorage.getItem('lang');
 } catch {}
@@ -99,9 +101,13 @@ function parse(xml) {
     const itunes = (tag) => item.getElementsByTagNameNS(ITUNES, tag)[0]?.textContent.trim() || '';
     const full = text('title');
     const num = itunes('episode') || (full.match(/#(\d+)/) || [])[1] || '';
-    const title = full.replace(/^Session\s*#\d+\s*/i, '').trim() || full;
+    const title = full.replace(/^Session\s*#\d+\s*/i, '').replace(/^Breakdown Sessions\s*·\s*/i, '').trim() || full;
+    // Los tráileres no llevan número: en la lista se marcan con la temporada (T2).
+    const trailer = itunes('episodeType') === 'trailer';
     return {
-      num,
+      num: trailer ? '' : num,
+      trailer,
+      tag: trailer ? 'T' + (itunes('season') || '') : num,
       title,
       date: new Date(text('pubDate')),
       duration: itunes('duration'),
@@ -111,6 +117,9 @@ function parse(xml) {
     };
   });
 }
+
+// Nombre corto de un episodio para lectores de pantalla y la pantalla de bloqueo.
+const epName = (ep) => (ep.trailer ? t('trailer') : `Session ${ep.num}`);
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -133,7 +142,7 @@ function render() {
     const row = el('button', 'ep');
     row.type = 'button';
     row.addEventListener('click', () => toggleEpisode(i));
-    row.append(el('span', 'ep-num', ep.num), el('span', 'ep-title', ep.title), el('span', 'ep-date', fmtDate(ep.date)));
+    row.append(el('span', 'ep-num', ep.tag), el('span', 'ep-title', ep.title), el('span', 'ep-date', fmtDate(ep.date)));
 
     const body = el('div', 'ep-body');
     body.hidden = true;
@@ -145,7 +154,7 @@ function render() {
     const more = el('button', 'more');
     more.type = 'button';
     more.setAttribute('aria-expanded', 'false');
-    more.setAttribute('aria-label', `${t('description')} Session ${ep.num}`);
+    more.setAttribute('aria-label', `${t('description')} ${epName(ep)}`);
     more.addEventListener('click', () => {
       body.hidden = !body.hidden;
       more.setAttribute('aria-expanded', String(!body.hidden));
@@ -156,7 +165,7 @@ function render() {
   });
 
   const latest = episodes[0];
-  $('latest-num').textContent = latest.title.startsWith('Session') ? t('latest') : `${t('sessionNo')} ${latest.num}`;
+  $('latest-num').textContent = latest.trailer ? t('trailer') : latest.title.startsWith('Session') ? t('latest') : `${t('sessionNo')} ${latest.num}`;
   $('latest-title').textContent = latest.title;
   $('latest-meta').textContent = [fmtDate(latest.date), latest.duration].filter(Boolean).join(' · ');
   $('latest').hidden = false;
@@ -175,8 +184,8 @@ function load(i) {
   current = i;
   audio.src = ep.src;
   $('fill').style.width = '0';
-  $('player-title').textContent = `${ep.num} · ${ep.title}`;
-  $('mini-title').textContent = `${ep.num} · ${ep.title}`;
+  $('player-title').textContent = `${ep.tag} · ${ep.title}`;
+  $('mini-title').textContent = `${ep.tag} · ${ep.title}`;
   $('player-time').textContent = ep.duration;
   [...$('episodes').children].forEach((li, j) => li.classList.toggle('playing', j === i));
   syncButtons();
@@ -185,7 +194,7 @@ function load(i) {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: ep.title,
       artist: 'Breakdown Sessions',
-      album: `Session ${ep.num}`,
+      album: epName(ep),
       artwork: [{ src: new URL('assets/icono-512.png', location.href).href, sizes: '512x512', type: 'image/png' }],
     });
   }
@@ -220,7 +229,7 @@ function syncButtons() {
   $('mini-play').innerHTML = glyph(on);
   $('mini-play').setAttribute('aria-label', on ? t('pause') : t('play'));
   set($('latest-play'), on && current === 0, t('theLatest'));
-  [...$('episodes').children].forEach((li, j) => set(li.querySelector('.play'), on && current === j, `Session ${episodes[j].num}`));
+  [...$('episodes').children].forEach((li, j) => set(li.querySelector('.play'), on && current === j, epName(episodes[j])));
 }
 
 function seek(ratio) {
