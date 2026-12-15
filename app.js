@@ -22,8 +22,11 @@ const I18N = {
     navAbout: "Acerca",
     navListen: "Escuchar",
     latest: "Último episodio",
-    s2Line: "Afinando para la Temporada 2",
-    s2Soon: "Muy pronto",
+    season: "Temporada",
+    archive: "Archivo",
+    sessions: "sesiones",
+    seeSessions: "Ver las sesiones",
+    hideSessions: "Ocultar",
     sessionNo: "Session n.º",
     trailer: "Tráiler",
     loading: "Cargando episodios…",
@@ -50,8 +53,11 @@ const I18N = {
     navAbout: "About",
     navListen: "Listen",
     latest: "Latest episode",
-    s2Line: "Tuning up for Season 2",
-    s2Soon: "Coming soon",
+    season: "Season",
+    archive: "Archive",
+    sessions: "sessions",
+    seeSessions: "See the sessions",
+    hideSessions: "Hide",
     sessionNo: "Session no.",
     trailer: "Trailer",
     loading: "Loading episodes…",
@@ -107,6 +113,7 @@ function parse(xml) {
     return {
       num: trailer ? '' : num,
       trailer,
+      season: itunes('season') || '1',
       tag: trailer ? 'T' + (itunes('season') || '') : num,
       title,
       date: new Date(text('pubDate')),
@@ -128,11 +135,56 @@ function el(tag, cls, text) {
   return n;
 }
 
+// Cada renglón de la lista, en el mismo orden que `episodes` (los separadores de temporada no cuentan).
+let items = [];
+
+// La temporada nueva va abierta; cada temporada anterior queda guardada en un recuadro de "Archivo"
+// con marco doble (como el de la página) que se abre y se cierra al tocarlo.
+function seasonBox(season, eps, list) {
+  const li = el('li', 'season-box');
+  li.dataset.box = season;
+  const btn = el('button', 'season-btn');
+  btn.type = 'button';
+  btn.setAttribute('aria-expanded', 'false');
+  const years = [...new Set(eps.map((e) => e.date.getFullYear()).filter(Boolean))].sort();
+  const when = years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : String(years[0] || '');
+  const open = el('span', 'season-open');
+  open.append(el('span', 'season-open-txt', t('seeSessions')), el('span', 'season-chev'));
+  btn.append(
+    el('span', 'season-kicker', t('archive')),
+    el('span', 'season-name', `${t('season')} ${season}`),
+    el('span', 'season-count', [`${eps.length} ${t('sessions')}`, when].filter(Boolean).join(' · ')),
+    open
+  );
+  btn.addEventListener('click', () => showSeason(season, btn.getAttribute('aria-expanded') !== 'true'));
+  li.append(btn);
+  list.append(li);
+}
+
+function showSeason(season, show) {
+  items.forEach((li, j) => {
+    if (episodes[j].season === season) li.hidden = !show;
+  });
+  const btn = document.querySelector(`[data-box="${season}"] .season-btn`);
+  if (!btn) return;
+  btn.setAttribute('aria-expanded', String(show));
+  btn.querySelector('.season-open-txt').textContent = show ? t('hideSessions') : t('seeSessions');
+}
+
 function render() {
   const list = $('episodes');
   list.textContent = '';
+  items = [];
+  const newest = episodes[0]?.season;
+  const seasons = [...new Set(episodes.map((ep) => ep.season))];
+  let last = null;
   episodes.forEach((ep, i) => {
+    if (ep.season !== last) {
+      last = ep.season;
+      if (ep.season !== newest) seasonBox(ep.season, episodes.filter((e) => e.season === ep.season), list);
+    }
     const li = el('li');
+    items.push(li);
     const head = el('div', 'ep-row');
     const play = el('button', 'play');
     play.type = 'button';
@@ -163,6 +215,7 @@ function render() {
     li.append(head, body);
     list.append(li);
   });
+  seasons.filter((s) => s !== newest).forEach((s) => showSeason(s, false));
 
   const latest = episodes[0];
   $('latest-num').textContent = latest.trailer ? t('trailer') : latest.title.startsWith('Session') ? t('latest') : `${t('sessionNo')} ${latest.num}`;
@@ -172,8 +225,9 @@ function render() {
 }
 
 function open(i, scroll) {
-  const li = $('episodes').children[i];
+  const li = items[i];
   if (!li) return;
+  if (li.hidden) showSeason(episodes[i].season, true);
   li.querySelector('.ep-body').hidden = false;
   li.querySelector('.more').setAttribute('aria-expanded', 'true');
   if (scroll) li.scrollIntoView({ block: 'center' });
@@ -187,7 +241,7 @@ function load(i) {
   $('player-title').textContent = `${ep.tag} · ${ep.title}`;
   $('mini-title').textContent = `${ep.tag} · ${ep.title}`;
   $('player-time').textContent = ep.duration;
-  [...$('episodes').children].forEach((li, j) => li.classList.toggle('playing', j === i));
+  items.forEach((li, j) => li.classList.toggle('playing', j === i));
   syncButtons();
   // Pantalla de bloqueo y controles del sistema: muestran el episodio en vez de un audio sin nombre.
   if ('mediaSession' in navigator) {
@@ -229,7 +283,7 @@ function syncButtons() {
   $('mini-play').innerHTML = glyph(on);
   $('mini-play').setAttribute('aria-label', on ? t('pause') : t('play'));
   set($('latest-play'), on && current === 0, t('theLatest'));
-  [...$('episodes').children].forEach((li, j) => set(li.querySelector('.play'), on && current === j, epName(episodes[j])));
+  items.forEach((li, j) => set(li.querySelector('.play'), on && current === j, epName(episodes[j])));
 }
 
 function seek(ratio) {
