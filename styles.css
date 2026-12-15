@@ -648,11 +648,20 @@ html.player-min .player {
 .season-kicker::before, .season-kicker::after { content: ''; width: 30px; height: 1px; background: #4a4a4a; }
 .season-kicker::after { margin-left: -.32em; }
 .season-name { font-family: var(--serif); font-size: 36px; line-height: 1.1; letter-spacing: .01em; }
-.season-btn:hover .season-name { font-style: italic; }
 .season-count { color: var(--dim); font-size: 16px; font-style: italic; font-family: var(--serif); }
 .season-open { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #2a2a2a; font-family: var(--label); font-weight: 500; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--ink); }
 .season-chev { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .25s ease; }
 .season-btn[aria-expanded="true"] .season-chev { transform: translateY(2px) rotate(-135deg); }
+/* En compu el recuadro va a lo ancho: "Archivo" y el nombre a la izquierda, sesiones y botón a la derecha. */
+@media (min-width: 521px) {
+  .season-btn { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "kicker count" "name open"; align-items: center; column-gap: 24px; row-gap: 6px; text-align: left; padding: 26px 34px 24px; }
+  .season-kicker { grid-area: kicker; justify-content: flex-start; margin-right: 0; }
+  .season-kicker::before { display: none; }
+  .season-kicker::after { margin-left: 0; }
+  .season-name { grid-area: name; }
+  .season-count { grid-area: count; justify-self: end; }
+  .season-open { grid-area: open; justify-self: end; margin: 0; padding: 0; border: 0; }
+}
 /* En celular el recuadro va más bajito: menos aire y letra más chica, sin perder el marco. */
 @media (max-width: 520px) {
   .episodes li.season-box { padding: 28px 0 10px; }
