@@ -971,3 +971,4 @@ section{border-top-color:rgba(124,92,120,.55)}
 .amp-skull { --art-w: 36px; --art-h: 54px; }
 .amp-skull { --art-w: 41px; --art-h: 62px; }
 .amp-skull .skull-clip { top: calc(50% - var(--art-h) / 2 - 6px); }
+.amp-skull .skull-play { transform: translate(-53%, -50%); }
