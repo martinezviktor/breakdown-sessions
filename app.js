@@ -570,3 +570,76 @@ fetch(FEED)
     $('status').dataset.i18n = 'loadError';
     $('status').textContent = t('loadError');
   });
+
+// ---- Grano de película (Vic, 18 dic): textura muy suave sobre el negro, la misma de la entrada,
+// para que el fondo no se vea plano. Se mueve a 12 cuadros por segundo; quieto si la persona
+// pidió menos movimiento.
+(function grain() {
+  const cv = document.createElement('canvas');
+  cv.className = 'grano';
+  cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  const c = cv.getContext('2d');
+  let img;
+  // Grano fino: un punto de ruido por cada 2 píxeles de pantalla (si es más grueso parece estática de tele).
+  const size = () => {
+    cv.width = Math.ceil(innerWidth / 2);
+    cv.height = Math.ceil(innerHeight / 2);
+    img = c.createImageData(cv.width, cv.height);
+  };
+  size();
+  window.addEventListener('resize', () => {
+    size();
+    paint();
+  });
+  const paint = () => {
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.random() * 255;
+      d[i] = d[i + 1] = d[i + 2] = v;
+      d[i + 3] = 255;
+    }
+    c.putImageData(img, 0, 0);
+  };
+  paint();
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let last = 0;
+  const loop = (now) => {
+    if (now - last > 83 && !document.hidden) {
+      last = now;
+      paint();
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+})();
+
+// ---- Onda chica que se pinta (Vic, 18 dic): al pasar el mouse por un episodio, su onda se
+// llena de malva de izquierda a derecha; al salir se vacía. El que suena queda lleno.
+const miniFill = new Map();
+function sweepMini(cv, to) {
+  const i = +cv.dataset.i;
+  const from = miniFill.get(cv) ?? 0;
+  const start = performance.now(), dur = 520;
+  cv._sweep = start;
+  const step = (now) => {
+    if (cv._sweep !== start) return;
+    const k = Math.min(1, (now - start) / dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    const p = from + (to - from) * e;
+    miniFill.set(cv, p);
+    paintWave(cv, waveOf(episodes[i], 60), current === i ? 1 : p, MALVA, 'rgba(237, 233, 225, .32)');
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+document.getElementById('episodes').addEventListener('mouseover', (e) => {
+  const row = e.target.closest('.ep-row');
+  const cv = row && row.querySelector('.ep-onda');
+  if (cv && !row.contains(e.relatedTarget)) sweepMini(cv, 1);
+});
+document.getElementById('episodes').addEventListener('mouseout', (e) => {
+  const row = e.target.closest('.ep-row');
+  const cv = row && row.querySelector('.ep-onda');
+  if (cv && !row.contains(e.relatedTarget)) sweepMini(cv, 0);
+});
