@@ -30,6 +30,7 @@ const I18N = {
     sessionNo: "Session n.º",
     session: "Sesión",
     spotify: "Escuchar en Spotify",
+    listenOn: "Escúchanos en",
     volume: "Volumen",
     volumeS: "Volumen",
     prevEp: "Episodio anterior",
@@ -77,6 +78,7 @@ const I18N = {
     sessionNo: "Session no.",
     session: "Session",
     spotify: "Listen on Spotify",
+    listenOn: "Listen on",
     volume: "Volume",
     volumeS: "Volume",
     prevEp: "Previous episode",
@@ -317,12 +319,18 @@ try {
   if (v >= 0 && v <= 1) vol = v;
 } catch {}
 audio.volume = vol;
+// La lista de plataformas del inicio arranca a la altura de la línea de temporada y se esconde si llegara a tocar la onda.
+function placePf() {
+  const pf = document.querySelector('.hero-pf');
+  if (!pf || getComputedStyle(pf).display === 'none') return;
+  pf.style.top = $('latest-num').offsetTop + 'px';
+  pf.style.visibility = pf.offsetTop + pf.offsetHeight + 24 > $('onda').offsetTop ? 'hidden' : '';
+}
 function heroArt() {
   const box = $('hero-art');
   if (!box || box.firstChild) return;
   const btn = (id, key, svg) =>
     `<span class="amp-b"><button type="button" class="amp-btn" id="${id}" data-i18n-label="${key}" aria-label="${t(key)}">${svg}</button><span class="amp-lbl" data-i18n="${key}S">${t(key + 'S')}</span></span>`;
-  box.removeAttribute('aria-hidden');
   box.setAttribute('role', 'group');
   box.dataset.st = '3';
   box.innerHTML = `<svg class="amp-frame" viewBox="0 0 600 110" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#tinta)"><rect x="4" y="4" width="592" height="102" rx="12"/></g></svg>
@@ -332,8 +340,7 @@ function heroArt() {
   </span><span class="amp-lbl" data-i18n="volumeS">${t('volumeS')}</span></span>
   <span class="amp-name"><img src="assets/logo-bs-panel.png" alt="Breakdown Sessions" width="360" height="322"></span>
   <span class="amp-row">${btn('amp-prev', 'prevEp', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.prev}</svg>`)}${btn('amp-back', 'back15', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.back}</svg>`)}${btn('amp-play', 'play', glyph(false))}${btn('amp-fwd', 'fwd15', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.fwd}</svg>`)}${btn('amp-next', 'nextEp', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.next}</svg>`)}</span>
-  <span class="amp-led" id="amp-led" aria-hidden="true"></span>
-</div>`;
+  </div>`;
   const base = () => (current ?? heroIdx);
   // Anterior y siguiente siguen el orden de la lista y se saltan los tráileres.
   const go = (d) => {
@@ -390,7 +397,7 @@ const CATS = [
   ['top', 'catTop', (ep) => /\btop\s*(5|10)\b/i.test(ep.title)],
   ['ley', 'catLey', (ep) => /leyendas|legends/i.test(ep.title)],
   ['bsi', 'catBsi', (ep) => /b-?sides/i.test(ep.title)],
-  ['esp', 'catEsp', (ep) => /grunge|mujeres|navidad|christmas|especial/i.test(ep.title)],
+  ['esp', 'catEsp', (ep) => /grunge|mujeres|navidad|christmas|especial|muerto el rock/i.test(ep.title)],
 ];
 let catSel = 'top';
 function renderCats() {
@@ -508,6 +515,7 @@ function heroShow(i) {
   $('latest-num').textContent = `${t('season')} ${ep.season}, ${which}. ${fmtLong(ep.date)}`;
   $('latest-title').textContent = ep.title;
   heroArt();
+  placePf();
   drawHero();
 }
 
@@ -550,6 +558,7 @@ let resizeT;
 window.addEventListener('resize', () => {
   clearTimeout(resizeT);
   resizeT = setTimeout(() => {
+    placePf();
     drawHero();
     drawMinis();
   }, 120);
@@ -619,7 +628,6 @@ function syncButtons() {
   if ($('amp-play')) {
     $('amp-play').innerHTML = glyph(on);
     $('amp-play').setAttribute('aria-label', on ? t('pause') : t('play'));
-    $('amp-led').classList.toggle('on', on);
   }
   const set = (btn, playing, name) => {
     btn.innerHTML = btn.classList.contains('play-lg') ? vinyl(playing) : glyph(playing);
@@ -628,7 +636,6 @@ function syncButtons() {
   $('toggle').setAttribute('aria-label', on ? t('pause') : t('play'));
   $('mini-play').innerHTML = glyph(on);
   $('mini-play').setAttribute('aria-label', on ? t('pause') : t('play'));
-  set($('latest-play'), on && current === heroIdx, episodes[heroIdx] ? epName(episodes[heroIdx]) : t('theLatest'));
   items.forEach((li, j) => set(li.querySelector('.play'), on && current === j, epName(episodes[j])));
   document.querySelectorAll('#cat-list li').forEach((li) => {
     const j = +li.dataset.i;
@@ -778,7 +785,6 @@ fetch(FEED)
     $('status').hidden = true;
     render();
     // El reproductor no se muestra ni carga nada hasta que se le da play a un episodio.
-    $('latest-play').addEventListener('click', () => toggleEpisode(heroIdx));
     syncButtons();
     // Los enlaces viejos /episode/<slug> llegan aquí como ?e=<slug> (ver 404.html).
     const slug = new URLSearchParams(location.search).get('e');

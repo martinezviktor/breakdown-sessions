@@ -786,7 +786,7 @@ main { max-width: calc(var(--maxw) + 2 * var(--pad)); margin: 0 auto; }
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: .035;
+  opacity: .06;
   mix-blend-mode: screen;
   pointer-events: none;
   z-index: 0;
@@ -834,63 +834,63 @@ section{border-top-color:rgba(124,92,120,.55)}
 @media (max-width:700px){#secciones .cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-ct{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.cat-ic svg{transition:none}.cat:hover .cat-ic svg{transform:none}}
 
-/* Panel de amplificador del inicio (18 dic): barra horizontal a la derecha del título; controla lo que suena.
-   Estilo escogido por Vic: placa hueso, como el frente de un amplificador. */
-.hero { position: relative; }
-.hero-art { --pan: #000; --fg: var(--ink); --ico: var(--ink); --btn: #000; --lbl: var(--malva-txt); --ptr: var(--malva-txt); --tick: var(--malva-txt); --cap: #000; --play: var(--malva); --playico: var(--ink); --name: var(--ink);
-  position: absolute; right: max(var(--pad), calc((100% - var(--maxw)) / 2)); top: clamp(150px, 24vh, 230px); width: min(46vw, 640px); transition: transform .45s cubic-bezier(.2,.7,.2,1); transform-origin: 80% 50%; }
-.hero-art:hover { transform: scale(1.03) rotate(-1.5deg); }
-.amp-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.amp-frame rect { fill: var(--pan); stroke: var(--ink); stroke-width: 5; }
-.amp-bar { position: relative; display: flex; align-items: center; gap: clamp(12px, 1.6vw, 24px); padding: 16px clamp(16px, 2vw, 28px); }
+/* Fila del reproductor (Vic, 18 dic noche): placa oscura de lado a lado con filete malva. Volumen, logo BS,
+   botones (anterior, −15 s, play, +15 s, siguiente), el tiempo y "Escuchar en Spotify" a la derecha. */
+.hero-ctrl { background: #0d0a0d; border-radius: 8px; box-shadow: inset 0 0 0 5px #0d0a0d, inset 0 0 0 7px var(--malva); padding: 16px clamp(18px, 2.4vw, 34px); gap: clamp(16px, 2.4vw, 40px); }
+.hero-art { --fg: rgba(237,233,225,.55); --lbl: var(--malva-txt); }
+.amp-bar { display: flex; align-items: center; gap: clamp(16px, 2vw, 30px); }
 .amp-k { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.knob { display: block; width: clamp(50px, 4.4vw, 64px); aspect-ratio: 1; cursor: ns-resize; touch-action: none; border-radius: 50%; }
+.knob { display: block; width: 60px; aspect-ratio: 1; cursor: ns-resize; touch-action: none; border-radius: 50%; }
 .knob svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .knob-rot { transform-origin: 60px 60px; transition: transform .08s linear; }
-.knob-ridge { fill: var(--fg); }
-.knob-cap { fill: var(--cap); stroke: var(--fg); stroke-width: 3; }
-.knob-ptr { stroke: var(--ptr); stroke-width: 5; stroke-linecap: round; }
-.amp-ticks { stroke: var(--tick); stroke-width: 3; stroke-linecap: round; }
-.amp-name { font-size: clamp(15px, 1.2vw, 19px); line-height: 1.05; color: var(--name); white-space: nowrap; padding-right: clamp(8px, 1.2vw, 18px); border-right: 2px solid var(--lbl); }
-.amp-row { flex: 1; display: flex; justify-content: space-between; gap: 8px; }
-.amp-led { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--lbl); transition: background .2s, box-shadow .2s; }
-.amp-led.on { background: var(--malva); border-color: var(--malva); box-shadow: 0 0 0 4px rgba(124,92,120,.35); }
+.knob-ridge { fill: var(--ink); }
+.knob-cap { fill: #0d0a0d; stroke: var(--fg); stroke-width: 3; }
+.knob-ptr { stroke: var(--malva-txt); stroke-width: 5; stroke-linecap: round; }
+.amp-ticks { stroke: var(--malva-txt); stroke-width: 3; stroke-linecap: round; }
+.amp-name { display: flex; align-items: center; padding-right: clamp(16px, 2vw, 30px); border-right: 2px solid rgba(237,233,225,.2); }
+.amp-name img { display: block; width: 54px; height: auto; }
+.amp-row { display: flex; align-items: flex-end; gap: clamp(14px, 2vw, 34px); }
 .amp-b { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.amp-btn { width: clamp(36px, 3.1vw, 46px); aspect-ratio: 1; display: inline-flex; align-items: center; justify-content: center; padding: 0; background: var(--btn); color: var(--ico); border: 2.5px solid var(--fg); border-radius: 6px; cursor: pointer; transition: background .15s, color .15s, transform .1s; }
+.amp-btn { width: 44px; aspect-ratio: 1; display: inline-flex; align-items: center; justify-content: center; padding: 0; background: transparent; color: var(--ink); border: 1.5px solid var(--fg); border-radius: 50%; cursor: pointer; transition: background .15s, color .15s; }
 .amp-btn svg { width: 46%; height: 46%; display: block; fill: currentColor; }
 .amp-btn .glyph { fill: currentColor; }
-.amp-btn:hover { background: var(--fg); color: var(--pan); }
+.amp-btn:hover { background: var(--ink); color: #000; border-color: var(--ink); }
 .amp-btn:active { transform: translateY(1px); }
-#amp-play { background: var(--play); border-color: var(--play); color: var(--playico); }
-#amp-play:hover { filter: brightness(1.12); }
-.amp-lbl { font-size: 13px; line-height: 1; color: var(--lbl); white-space: nowrap; }
-.knob:focus-visible, .amp-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
-/* Escogido por Vic (18 dic): colores y botones redondos del plano oscuro, con la forma de placa (filete malva por dentro). Sin girar ni inclinarse. */
-.hero-art[data-st="3"] { --pan: #0d0a0d; --fg: rgba(237,233,225,.55); --ico: var(--ink); --btn: transparent; --lbl: var(--malva-txt); --cap: #0d0a0d; background: #0d0a0d; border-radius: 8px; box-shadow: inset 0 0 0 5px #0d0a0d, inset 0 0 0 7px var(--malva); }
-.hero-art[data-st="3"] .amp-btn { border-radius: 50%; border-width: 1.5px; }
-.hero-art[data-st="3"] #amp-play { width: clamp(44px, 3.8vw, 56px); }
-.hero-art[data-st="3"] .amp-btn:hover { background: var(--ink); color: #000; border-color: var(--ink); }
-.hero-art[data-st="3"] #amp-play:hover { background: var(--malva); color: var(--ink); border-color: var(--malva); filter: brightness(1.15); }
-.hero-art[data-st="3"] .knob-ridge { fill: var(--ink); }
-.hero-art[data-st="3"] .amp-name { border-right-color: rgba(237,233,225,.2); }
-.hero-art:hover { transform: none; }
-.hero-art .amp-frame { display: none; }
-@media (max-width: 1000px) { .hero-art { display: none; } }
-@media (prefers-reduced-motion: reduce) { .hero-art { transition: none; } .hero-art:hover { transform: none; } .knob-rot { transition: none; } }
-/* Pantallas medianas: la barra se angosta (logo más chico) para seguir al lado del título; si ni así cabe, va debajo de él. */
-@media (max-width: 1560px) and (min-width: 1001px) {
-  .hero-art { width: min(42vw, 540px); }
-  .hero-art .amp-name img { width: 54px; }
-  .hero-art .amp-bar { gap: 12px; padding: 14px 16px; }
-  .hero-art .amp-name { padding-right: 10px; }
-  .hero-art .amp-row { gap: 4px; }
+#amp-play { width: 56px; background: var(--malva); border-color: var(--malva); color: var(--ink); }
+#amp-play:hover { filter: brightness(1.15); }
+.amp-lbl { font-family: "Oswald", var(--serif); font-weight: 500; font-size: 13px; letter-spacing: .04em; line-height: 1; color: var(--malva-txt); white-space: nowrap; }
+.knob:focus-visible, .amp-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.amp-frame { display: none; }
+.hero-ctrl .hero-time { font-size: 18px; color: var(--malva-txt); }
+/* Plataformas arriba a la derecha, al lado del título */
+.hero-pf { position: absolute; right: max(var(--pad), calc((100% - var(--maxw)) / 2)); top: 0; width: min(30vw, 380px); }
+.hero-pf-t { margin: 0 0 10px; font-size: 18px; line-height: 1.6; color: var(--malva-txt); }
+.hero-pf ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.hero-pf li { border-top: 1px solid rgba(237,233,225,.12); }
+.hero-pf a { display: flex; align-items: center; gap: 12px; padding: 9px 0; font-size: 17px; opacity: .85; white-space: nowrap; }
+.hero-pf a:hover { opacity: 1; color: var(--malva-txt); }
+.hero-pf img { width: 18px; height: 18px; filter: invert(.94); flex: none; }
+@media (max-width: 1180px) { .hero-pf { display: none; } }
+@media (max-width: 1000px) {
+  .hero-ctrl { flex-wrap: wrap; row-gap: 14px; }
+  .amp-k, .amp-name { display: none; }
+  .amp-bar { flex: 1 1 100%; }
+  .amp-row { flex: 1; justify-content: space-between; gap: 6px; }
+  .hero-ctrl .hero-time { order: 2; }
+  .hero-ctrl .hero-sp { order: 3; margin-left: auto; }
+  .hero-ctrl::after { display: none; }
 }
-@media (max-width: 1180px) and (min-width: 1001px) {
-  .hero-art { position: relative; right: auto; top: auto; width: min(100%, 560px); margin-top: 30px; order: 1; }
-  .hero .onda { order: 2; }
-  .hero .hero-ctrl { order: 3; }
-}
-.amp-row { align-items: flex-end; }
-.amp-lbl { font-family: "Oswald", var(--serif); font-weight: 500; font-size: 13px; letter-spacing: .04em; }
-.amp-name { display: flex; align-items: center; }
-.amp-name img { display: block; width: 54px; height: auto; }
+@media (prefers-reduced-motion: reduce) { .knob-rot { transition: none; } }
+/* Centrado (Vic, 18 dic noche): todos los círculos en la misma línea central, letreros parejos debajo; tiempo con la misma letra */
+.amp-row { align-items: flex-start; }
+.amp-btn { margin: 6px 0; }
+#amp-play { margin: 0; }
+.amp-k { gap: 6px; }
+.knob { width: 56px; }
+.amp-lbl { font-size: 12px; }
+.hero-ctrl { align-items: center; }
+.hero-ctrl .hero-time { font-family: "Oswald", var(--serif); font-weight: 500; font-size: 15px; letter-spacing: .04em; color: var(--malva-txt); align-self: center; }
+/* Letra de la barra: Poppins 700 en mayúsculas, pequeña (opción 3 de Vic, 18 dic noche; parecida a Lovelo) */
+.amp-lbl { font-family: "Poppins", var(--serif); font-weight: 700; font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; }
+.hero-ctrl .hero-time { font-family: "Poppins", var(--serif); font-weight: 700; font-size: 12px; letter-spacing: .07em; }
+@media (max-width: 1439px) { .hero-pf a { padding: 7px 0; font-size: 16px; } .hero-pf-t { margin-bottom: 6px; } }
