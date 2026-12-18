@@ -261,6 +261,7 @@ function render() {
   heroShow(current ?? 0);
   drawMinis();
   renderCats();
+  autoStart();
 }
 
 // ---- Secciones (18 dic) ----
@@ -623,6 +624,34 @@ function toggleEpisode(i) {
   $('player').hidden = false;
   toggle();
 }
+// Al abrir la página suena solo el último episodio (Vic, 18 dic). Los navegadores no dejan sonar audio
+// antes de que la persona toque la página: si lo bloquean, arranca con el primer clic, toque o tecla
+// en cualquier parte que no sea un control (si toca un botón o un enlace, manda lo que escogió).
+// No arranca si llega con el enlace de un episodio (?e=) ni si ya escogió algo.
+let autoDone = false;
+function autoStart() {
+  if (autoDone) return;
+  autoDone = true;
+  if (/[?&]e=/.test(location.search) || current != null || !episodes[heroIdx]) return;
+  const i = heroIdx;
+  const show = () => {
+    document.documentElement.classList.add('has-player');
+    $('player').hidden = false;
+    syncButtons();
+  };
+  load(i);
+  audio.play().then(show).catch(() => {
+    const evs = ['pointerdown', 'pointerup', 'touchend', 'keydown'];
+    const stop = () => evs.forEach((t) => removeEventListener(t, first, true));
+    function first(e) {
+      if (current !== i || !audio.paused || audio.currentTime > 0) return stop();
+      if (e.target.closest && e.target.closest('button, a, input, select, [role="slider"]')) return stop();
+      audio.play().then(() => { stop(); show(); }).catch(() => {});
+    }
+    evs.forEach((t) => addEventListener(t, first, true));
+  });
+}
+
 const fold = (folded) => document.documentElement.classList.toggle('player-min', folded);
 $('fold').addEventListener('click', () => fold(true));
 $('mini-open').addEventListener('click', () => fold(false));

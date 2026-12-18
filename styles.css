@@ -952,3 +952,6 @@ section{border-top-color:rgba(124,92,120,.55)}
 #escuchar .platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
 #escuchar .platforms a { white-space: nowrap; }
 @media (max-width: 420px) { #escuchar .platforms { column-gap: 14px; } #escuchar .pf { gap: 10px; font-size: 16px; } }
+/* Logos de plataformas con el color de cada marca (Vic, 18 dic); sin las rayitas bajo "Escúchanos en" y "Contacto" */
+.pf img, .hero-pf img { filter: none; }
+.sec-title[data-sin-raya]::after { display: none; }
