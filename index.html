@@ -21,10 +21,11 @@ if (location.protocol === 'http:' && /(^|\.)breakdownsessions\.com$/.test(locati
 <link rel="apple-touch-icon" href="assets/icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1218c">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Oswald:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1218d">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="tinta" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></defs></svg>
 
 <div class="page" id="page">
 <nav class="nav" aria-label="Main">
@@ -38,6 +39,7 @@ if (location.protocol === 'http:' && /(^|\.)breakdownsessions\.com$/.test(locati
 
 <header class="hero" id="latest">
   <h1 class="sr">Breakdown Sessions</h1>
+  <div class="hero-art" id="hero-art" aria-hidden="true"></div>
   <p class="hero-meta" id="latest-num"></p>
   <h2 class="hero-title" id="latest-title"></h2>
   <div class="onda" id="onda" role="slider" tabindex="0" aria-label="Position" data-i18n-label="position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -56,6 +58,12 @@ if (location.protocol === 'http:' && /(^|\.)breakdownsessions\.com$/.test(locati
     <h2 class="sec-title" id="t-episodios" data-i18n="navEpisodes">Episodes</h2>
     <ol class="episodes" id="episodes"></ol>
     <p class="status" id="status" data-i18n="loading">Loading episodes…</p>
+  </section>
+
+  <section id="secciones" aria-labelledby="t-secciones" hidden>
+    <h2 class="sec-title" id="t-secciones" data-i18n="sections">Sections</h2>
+    <div class="cats" id="cats"></div>
+    <ol class="episodes cat-list" id="cat-list" aria-live="polite"></ol>
   </section>
 
   <section id="acerca" aria-labelledby="t-acerca">
@@ -111,7 +119,7 @@ if (location.protocol === 'http:' && /(^|\.)breakdownsessions\.com$/.test(locati
   <audio id="audio" preload="none"></audio>
 </div>
 
-<script src="intro.js?v=1218c"></script>
-<script src="app.js?v=1218c"></script>
+<script src="intro.js?v=1218d"></script>
+<script src="app.js?v=1218d"></script>
 </body>
 </html>

@@ -789,8 +789,10 @@ main { max-width: calc(var(--maxw) + 2 * var(--pad)); margin: 0 auto; }
   opacity: .035;
   mix-blend-mode: screen;
   pointer-events: none;
-  z-index: 8;
+  z-index: 0;
 }
+/* El grano va detrás del contenido: solo se ve sobre el negro, no sobre el play, lo malva ni las letras (Vic, 18 dic). */
+.page { z-index: 1; }
 .ep-row:hover .ep-title { color: var(--ink); }
 
 /* Más malva, opción 2 de Vic (18 dic): detalles (cabezal, números, "+", rayita bajo los títulos,
@@ -807,3 +809,88 @@ section{border-top-color:rgba(124,92,120,.55)}
 .footer{background:var(--malva);color:var(--ink);border-top:0}
 .footer .lang button,.footer .legal{color:rgba(237,233,225,.8)}
 .footer .lang button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+
+/* Secciones (18 dic): cuadros con emblema dibujado a mano y la lista de la sección escogida */
+#secciones{grid-column:1/-1}
+#secciones .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);margin:8px 0 30px}
+.cat{aspect-ratio:4/5;min-width:0;display:flex;flex-direction:column;text-align:left;padding:clamp(14px,1.6vw,22px);background:#0c0a0c;border:0;border-bottom:6px solid var(--malva);outline:1px solid rgba(237,233,225,.16);outline-offset:0;color:var(--ink);font:inherit;cursor:pointer;transition:background .25s}
+.cat:hover,.cat[aria-pressed="true"]{background:#1b141a}
+.cat[aria-pressed="true"]{outline-color:rgba(185,160,181,.7)}
+.cat:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cat-ic{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.cat-ic svg{width:74%;max-height:100%;overflow:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cat:hover .cat-ic svg{transform:scale(1.05) rotate(-2deg)}
+.cat-nm{font-size:clamp(22px,2vw,30px);line-height:1.05}
+.cat-ct{font-size:16px;color:var(--malva-txt);margin-top:4px}
+.cat-ic .l{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.cat-ic .th{stroke-width:4}
+.cat-ic .f{fill:var(--ink)}
+.cat-ic .a{fill:var(--malva)}
+.cat-ic .al{fill:none;stroke:var(--malva);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.cat{--bg:#0c0a0c}.cat:hover,.cat[aria-pressed="true"]{--bg:#1b141a}
+.cat-ic .k{fill:var(--bg)}
+.cat-list{border-top:1px solid rgba(124,92,120,.55)}
+.cat-list .ep-date{white-space:nowrap}
+@media (max-width:700px){#secciones .cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-ct{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.cat-ic svg{transition:none}.cat:hover .cat-ic svg{transform:none}}
+
+/* Panel de amplificador del inicio (18 dic): barra horizontal a la derecha del título; controla lo que suena.
+   Estilo escogido por Vic: placa hueso, como el frente de un amplificador. */
+.hero { position: relative; }
+.hero-art { --pan: #000; --fg: var(--ink); --ico: var(--ink); --btn: #000; --lbl: var(--malva-txt); --ptr: var(--malva-txt); --tick: var(--malva-txt); --cap: #000; --play: var(--malva); --playico: var(--ink); --name: var(--ink);
+  position: absolute; right: max(var(--pad), calc((100% - var(--maxw)) / 2)); top: clamp(150px, 24vh, 230px); width: min(46vw, 640px); transition: transform .45s cubic-bezier(.2,.7,.2,1); transform-origin: 80% 50%; }
+.hero-art:hover { transform: scale(1.03) rotate(-1.5deg); }
+.amp-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.amp-frame rect { fill: var(--pan); stroke: var(--ink); stroke-width: 5; }
+.amp-bar { position: relative; display: flex; align-items: center; gap: clamp(12px, 1.6vw, 24px); padding: 16px clamp(16px, 2vw, 28px); }
+.amp-k { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.knob { display: block; width: clamp(50px, 4.4vw, 64px); aspect-ratio: 1; cursor: ns-resize; touch-action: none; border-radius: 50%; }
+.knob svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.knob-rot { transform-origin: 60px 60px; transition: transform .08s linear; }
+.knob-ridge { fill: var(--fg); }
+.knob-cap { fill: var(--cap); stroke: var(--fg); stroke-width: 3; }
+.knob-ptr { stroke: var(--ptr); stroke-width: 5; stroke-linecap: round; }
+.amp-ticks { stroke: var(--tick); stroke-width: 3; stroke-linecap: round; }
+.amp-name { font-size: clamp(15px, 1.2vw, 19px); line-height: 1.05; color: var(--name); white-space: nowrap; padding-right: clamp(8px, 1.2vw, 18px); border-right: 2px solid var(--lbl); }
+.amp-row { flex: 1; display: flex; justify-content: space-between; gap: 8px; }
+.amp-led { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--lbl); transition: background .2s, box-shadow .2s; }
+.amp-led.on { background: var(--malva); border-color: var(--malva); box-shadow: 0 0 0 4px rgba(124,92,120,.35); }
+.amp-b { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.amp-btn { width: clamp(36px, 3.1vw, 46px); aspect-ratio: 1; display: inline-flex; align-items: center; justify-content: center; padding: 0; background: var(--btn); color: var(--ico); border: 2.5px solid var(--fg); border-radius: 6px; cursor: pointer; transition: background .15s, color .15s, transform .1s; }
+.amp-btn svg { width: 46%; height: 46%; display: block; fill: currentColor; }
+.amp-btn .glyph { fill: currentColor; }
+.amp-btn:hover { background: var(--fg); color: var(--pan); }
+.amp-btn:active { transform: translateY(1px); }
+#amp-play { background: var(--play); border-color: var(--play); color: var(--playico); }
+#amp-play:hover { filter: brightness(1.12); }
+.amp-lbl { font-size: 13px; line-height: 1; color: var(--lbl); white-space: nowrap; }
+.knob:focus-visible, .amp-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+/* Escogido por Vic (18 dic): colores y botones redondos del plano oscuro, con la forma de placa (filete malva por dentro). Sin girar ni inclinarse. */
+.hero-art[data-st="3"] { --pan: #0d0a0d; --fg: rgba(237,233,225,.55); --ico: var(--ink); --btn: transparent; --lbl: var(--malva-txt); --cap: #0d0a0d; background: #0d0a0d; border-radius: 8px; box-shadow: inset 0 0 0 5px #0d0a0d, inset 0 0 0 7px var(--malva); }
+.hero-art[data-st="3"] .amp-btn { border-radius: 50%; border-width: 1.5px; }
+.hero-art[data-st="3"] #amp-play { width: clamp(44px, 3.8vw, 56px); }
+.hero-art[data-st="3"] .amp-btn:hover { background: var(--ink); color: #000; border-color: var(--ink); }
+.hero-art[data-st="3"] #amp-play:hover { background: var(--malva); color: var(--ink); border-color: var(--malva); filter: brightness(1.15); }
+.hero-art[data-st="3"] .knob-ridge { fill: var(--ink); }
+.hero-art[data-st="3"] .amp-name { border-right-color: rgba(237,233,225,.2); }
+.hero-art:hover { transform: none; }
+.hero-art .amp-frame { display: none; }
+@media (max-width: 1000px) { .hero-art { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-art { transition: none; } .hero-art:hover { transform: none; } .knob-rot { transition: none; } }
+/* Pantallas medianas: la barra se angosta (logo más chico) para seguir al lado del título; si ni así cabe, va debajo de él. */
+@media (max-width: 1560px) and (min-width: 1001px) {
+  .hero-art { width: min(42vw, 540px); }
+  .hero-art .amp-name img { width: 54px; }
+  .hero-art .amp-bar { gap: 12px; padding: 14px 16px; }
+  .hero-art .amp-name { padding-right: 10px; }
+  .hero-art .amp-row { gap: 4px; }
+}
+@media (max-width: 1180px) and (min-width: 1001px) {
+  .hero-art { position: relative; right: auto; top: auto; width: min(100%, 560px); margin-top: 30px; order: 1; }
+  .hero .onda { order: 2; }
+  .hero .hero-ctrl { order: 3; }
+}
+.amp-row { align-items: flex-end; }
+.amp-lbl { font-family: "Oswald", var(--serif); font-weight: 500; font-size: 13px; letter-spacing: .04em; }
+.amp-name { display: flex; align-items: center; }
+.amp-name img { display: block; width: 54px; height: auto; }

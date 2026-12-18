@@ -30,6 +30,20 @@ const I18N = {
     sessionNo: "Session n.º",
     session: "Sesión",
     spotify: "Escuchar en Spotify",
+    volume: "Volumen",
+    volumeS: "Volumen",
+    prevEp: "Episodio anterior",
+    prevEpS: "Anterior",
+    nextEp: "Episodio siguiente",
+    nextEpS: "Siguiente",
+    back15S: "−15 s",
+    fwd15S: "+15 s",
+    playS: "Play",
+    sections: "Secciones",
+    catTop: "Top 5",
+    catLey: "Leyendas",
+    catBsi: "B-Sides",
+    catEsp: "Especiales",
     trailer: "Tráiler",
     loading: "Cargando episodios…",
     loadError: "No se pudieron cargar los episodios. Escúchalos en Spotify o Apple Podcasts.",
@@ -63,6 +77,20 @@ const I18N = {
     sessionNo: "Session no.",
     session: "Session",
     spotify: "Listen on Spotify",
+    volume: "Volume",
+    volumeS: "Volume",
+    prevEp: "Previous episode",
+    prevEpS: "Previous",
+    nextEp: "Next episode",
+    nextEpS: "Next",
+    back15S: "−15 s",
+    fwd15S: "+15 s",
+    playS: "Play",
+    sections: "Sections",
+    catTop: "Top 5",
+    catLey: "Legends",
+    catBsi: "B-Sides",
+    catEsp: "Specials",
     trailer: "Trailer",
     loading: "Loading episodes…",
     loadError: "Couldn't load the episodes. Listen on Spotify or Apple Podcasts.",
@@ -228,6 +256,186 @@ function render() {
 
   heroShow(current ?? 0);
   drawMinis();
+  renderCats();
+}
+
+// ---- Secciones (18 dic) ----
+// Cuadros con un emblema dibujado a mano para cada tipo de sesión; al tocar uno, abajo salen sus
+// episodios. La sección de cada episodio sale de su título; los especiales se reconocen por tema.
+// Para sumar Escenas o Covers: agregar su emblema a EMB y su regla a CATS.
+const STAR = (cx, cy, R, r) => {
+  let d = '';
+  for (let k = 0; k < 10; k++) {
+    const rad = k % 2 ? r : R, a = (k * Math.PI) / 5 - Math.PI / 2;
+    d += (k ? 'L' : 'M') + (cx + rad * Math.cos(a)).toFixed(1) + ' ' + (cy + rad * Math.sin(a)).toFixed(1);
+  }
+  return d + 'Z';
+};
+const EMB = {
+  top: `<path class="l" d="M42 128 L30 64 L60 102 L68 50 L88 100 L100 32 L112 100 L132 50 L140 102 L170 64 L158 128"/>
+<path class="f" d="M36 128 Q100 117 164 128 L166 158 Q100 146 34 158 Z"/>
+<path class="k" d="M100 133 l8 7 -8 7 -8 -7z M66 136 l6 5 -6 5 -6 -5z M134 136 l6 5 -6 5 -6 -5z"/>
+<circle class="f" cx="30" cy="60" r="7"/><circle class="f" cx="68" cy="46" r="7"/><circle class="a" cx="100" cy="25" r="9"/><circle class="f" cx="132" cy="46" r="7"/><circle class="f" cx="170" cy="60" r="7"/>
+<path class="l th" d="M100 58 V90"/>`,
+  ley: `<path class="l" d="M20 80 V158 C52 150 82 152 100 164 C118 152 148 150 180 158 V80"/>
+<path class="l" d="M100 152 C80 138 54 136 30 144 V66 C54 58 80 60 100 74 C120 60 146 58 170 66 V144 C146 136 120 138 100 152 Z"/>
+<path class="l" d="M100 74 V152"/>
+<path class="l th" d="M42 88 C56 84 70 85 84 90 M42 104 C56 100 70 101 84 106 M42 120 C56 116 70 117 82 121 M158 88 C144 84 130 85 116 90 M158 104 C144 100 130 101 120 104 M158 120 C144 116 130 117 116 122"/>
+<path class="a" d="M116 18 L94 80 L108 80 L98 124 L126 68 L112 68 L123 18 Z" style="stroke:var(--bg)" stroke-width="5" stroke-linejoin="round"/>`,
+  bsi: `<g transform="rotate(-8 100 100)">
+<path class="al" d="M122 152 C128 176 160 188 176 170 C192 152 170 132 156 146 C144 160 162 184 190 180"/>
+<rect class="l" x="24" y="54" width="152" height="98" rx="9"/>
+<rect class="f" x="38" y="66" width="124" height="56" rx="4"/>
+<path class="k" d="M48 74 H152" style="stroke:var(--bg)" stroke-width="3"/>
+<rect class="k" x="58" y="82" width="84" height="28" rx="14"/>
+<circle class="l th" cx="78" cy="96" r="9"/><circle class="l th" cx="122" cy="96" r="9"/>
+<path class="l th" d="M78 88 v16 M70 96 h16 M122 88 v16 M114 96 h16"/>
+<path class="l" d="M58 152 L68 130 H132 L142 152"/>
+<circle class="f" cx="35" cy="64" r="3.5"/><circle class="f" cx="165" cy="64" r="3.5"/><circle class="f" cx="35" cy="142" r="3.5"/><circle class="f" cx="165" cy="142" r="3.5"/>
+<circle class="f" cx="86" cy="142" r="4"/><circle class="f" cx="114" cy="142" r="4"/></g>`,
+  esp: `<circle class="l" cx="100" cy="100" r="78"/>
+<path class="l th" d="M100 36 A64 64 0 0 1 164 100 M100 164 A64 64 0 0 1 36 100 M58 62 A54 54 0 0 1 82 49 M142 138 A54 54 0 0 1 118 151 M48 118 A54 54 0 0 1 46 92"/>
+<path class="l th" d="M128 40 A66 66 0 0 1 158 66" stroke-width="7"/>
+<circle class="a" cx="100" cy="100" r="30"/>
+<circle cx="100" cy="100" r="24" fill="none" style="stroke:var(--bg)" stroke-width="2"/>
+<path class="k" d="${STAR(100, 100, 17, 7)}"/>`,
+};
+// Panel de amplificador en el inicio (Vic, 18 dic): controla lo que suena. Perilla de volumen
+// (se gira arrastrando, con la rueda del mouse o con las flechas), episodio anterior y siguiente,
+// 15 segundos atrás y adelante, y play. El bombillo malva se prende mientras suena.
+const TICKS = `M23.2 96.8 L19.0 101.0 M10.5 76.1 L4.8 77.9 M8.6 51.9 L2.7 50.9 M17.9 29.4 L13.1 25.9 M36.4 13.7 L33.7 8.3 M60.0 8.0 L60.0 2.0 M83.6 13.7 L86.3 8.3 M102.1 29.4 L106.9 25.9 M111.4 51.9 L117.3 50.9 M109.5 76.1 L115.2 77.9 M96.8 96.8 L101.0 101.0`;
+const RIDGE = `M96.0 50.0 L91.8 54.4 L95.0 59.6 L89.9 63.0 L92.0 68.7 L86.4 71.0 L87.2 77.0 L81.2 78.1 L80.8 84.2 L74.7 84.0 L73.0 89.8 L67.1 88.4 L64.2 93.7 L58.7 91.1 L54.8 95.7 L50.0 92.0 L45.2 95.7 L41.3 91.1 L35.8 93.7 L32.9 88.4 L27.0 89.8 L25.3 84.0 L19.2 84.2 L18.8 78.1 L12.8 77.0 L13.6 71.0 L8.0 68.7 L10.1 63.0 L5.0 59.6 L8.2 54.4 L4.0 50.0 L8.2 45.6 L5.0 40.4 L10.1 37.0 L8.0 31.3 L13.6 29.0 L12.8 23.0 L18.8 21.9 L19.2 15.8 L25.3 16.0 L27.0 10.2 L32.9 11.6 L35.8 6.3 L41.3 8.9 L45.2 4.3 L50.0 8.0 L54.8 4.3 L58.7 8.9 L64.2 6.3 L67.1 11.6 L73.0 10.2 L74.7 16.0 L80.8 15.8 L81.2 21.9 L87.2 23.0 L86.4 29.0 L92.0 31.3 L89.9 37.0 L95.0 40.4 L91.8 45.6Z`;
+const PB = {
+  prev: '<path d="M5 5h2.6v14H5zM19 5v14L8.5 12z"/>',
+  back: '<path d="M12 6v12L3 12zM21 6v12l-9-6z"/>',
+  fwd: '<path d="M3 6v12l9-6zM12 6v12l9-6z"/>',
+  next: '<path d="M16.4 5H19v14h-2.6zM5 5v14l10.5-7z"/>',
+};
+let vol = 1;
+try {
+  const v = parseFloat(localStorage.getItem('vol'));
+  if (v >= 0 && v <= 1) vol = v;
+} catch {}
+audio.volume = vol;
+function heroArt() {
+  const box = $('hero-art');
+  if (!box || box.firstChild) return;
+  const btn = (id, key, svg) =>
+    `<span class="amp-b"><button type="button" class="amp-btn" id="${id}" data-i18n-label="${key}" aria-label="${t(key)}">${svg}</button><span class="amp-lbl" data-i18n="${key}S">${t(key + 'S')}</span></span>`;
+  box.removeAttribute('aria-hidden');
+  box.setAttribute('role', 'group');
+  box.dataset.st = '3';
+  box.innerHTML = `<svg class="amp-frame" viewBox="0 0 600 110" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#tinta)"><rect x="4" y="4" width="592" height="102" rx="12"/></g></svg>
+<div class="amp-bar">
+  <span class="amp-k"><span class="knob" id="knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" data-i18n-label="volume" aria-label="${t('volume')}">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path class="amp-ticks" d="${TICKS}"/><g class="knob-rot" id="knob-rot"><path class="knob-ridge" d="${RIDGE}" transform="translate(10 10)"/><circle cx="60" cy="60" r="31" class="knob-cap"/><path class="knob-ptr" d="M60 60 V36"/></g></svg>
+  </span><span class="amp-lbl" data-i18n="volumeS">${t('volumeS')}</span></span>
+  <span class="amp-name"><img src="assets/logo-bs-panel.png" alt="Breakdown Sessions" width="360" height="322"></span>
+  <span class="amp-row">${btn('amp-prev', 'prevEp', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.prev}</svg>`)}${btn('amp-back', 'back15', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.back}</svg>`)}${btn('amp-play', 'play', glyph(false))}${btn('amp-fwd', 'fwd15', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.fwd}</svg>`)}${btn('amp-next', 'nextEp', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.next}</svg>`)}</span>
+  <span class="amp-led" id="amp-led" aria-hidden="true"></span>
+</div>`;
+  const base = () => (current ?? heroIdx);
+  // Anterior y siguiente siguen el orden de la lista y se saltan los tráileres.
+  const go = (d) => {
+    let j = base() + d;
+    while (episodes[j] && episodes[j].trailer) j += d;
+    if (episodes[j] && j !== current) toggleEpisode(j);
+  };
+  const ensure = (f) => {
+    if (current == null) toggleEpisode(heroIdx);
+    else f();
+  };
+  $('amp-prev').addEventListener('click', () => go(-1));
+  $('amp-next').addEventListener('click', () => go(1));
+  $('amp-back').addEventListener('click', () => ensure(() => skip(-15)));
+  $('amp-fwd').addEventListener('click', () => ensure(() => skip(15)));
+  $('amp-play').addEventListener('click', () => (current == null ? toggleEpisode(heroIdx) : toggle()));
+  const knob = $('knob');
+  const setVol = (v) => {
+    vol = Math.max(0, Math.min(1, Math.round(v * 100) / 100));
+    audio.volume = vol;
+    $('knob-rot').style.transform = `rotate(${-135 + vol * 270}deg)`;
+    knob.setAttribute('aria-valuenow', String(Math.round(vol * 100)));
+    try {
+      localStorage.setItem('vol', String(vol));
+    } catch {}
+  };
+  setVol(vol);
+  let y0 = null, v0 = 0;
+  knob.addEventListener('pointerdown', (e) => {
+    y0 = e.clientY;
+    v0 = vol;
+    knob.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  knob.addEventListener('pointermove', (e) => {
+    if (y0 != null) setVol(v0 + (y0 - e.clientY) / 160);
+  });
+  const end = () => (y0 = null);
+  knob.addEventListener('pointerup', end);
+  knob.addEventListener('pointercancel', end);
+  knob.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    setVol(vol - Math.sign(e.deltaY) * 0.05);
+  }, { passive: false });
+  knob.addEventListener('keydown', (e) => {
+    const k = { ArrowUp: 0.05, ArrowRight: 0.05, ArrowDown: -0.05, ArrowLeft: -0.05 }[e.key];
+    if (k) {
+      e.preventDefault();
+      setVol(vol + k);
+    }
+  });
+}
+const CATS = [
+  ['top', 'catTop', (ep) => /\btop\s*(5|10)\b/i.test(ep.title)],
+  ['ley', 'catLey', (ep) => /leyendas|legends/i.test(ep.title)],
+  ['bsi', 'catBsi', (ep) => /b-?sides/i.test(ep.title)],
+  ['esp', 'catEsp', (ep) => /grunge|mujeres|navidad|christmas|especial/i.test(ep.title)],
+];
+let catSel = 'top';
+function renderCats() {
+  const box = $('cats');
+  box.textContent = '';
+  const groups = CATS.map(([id, key, test]) => [id, key, episodes.map((ep, i) => i).filter((i) => !episodes[i].trailer && test(episodes[i]))]).filter((g) => g[2].length);
+  $('secciones').hidden = !groups.length;
+  if (!groups.some((g) => g[0] === catSel) && groups.length) catSel = groups[0][0];
+  groups.forEach(([id, key, idx]) => {
+    const b = el('button', 'cat');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(id === catSel));
+    const ic = el('span', 'cat-ic');
+    ic.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true"><g filter="url(#tinta)">${EMB[id]}</g></svg>`;
+    b.append(ic, el('span', 'cat-nm', t(key)), el('span', 'cat-ct', `${idx.length} ${t('sessions')}`));
+    b.addEventListener('click', () => {
+      catSel = id;
+      box.querySelectorAll('.cat').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      showCat(idx);
+    });
+    box.append(b);
+    if (id === catSel) showCat(idx);
+  });
+}
+function showCat(idx) {
+  const list = $('cat-list');
+  list.textContent = '';
+  idx.forEach((i) => {
+    const ep = episodes[i];
+    const li = el('li');
+    li.dataset.i = i;
+    li.classList.toggle('playing', current === i);
+    const head = el('div', 'ep-row');
+    const play = el('button', 'play');
+    play.type = 'button';
+    play.addEventListener('click', () => toggleEpisode(i));
+    const row = el('button', 'ep');
+    row.type = 'button';
+    row.addEventListener('click', () => toggleEpisode(i));
+    row.append(el('span', 'ep-num', ep.tag), el('span', 'ep-title', ep.title.replace(/^(leyendas|legends|b-?sides)\s*:\s*/i, '')), el('span', 'ep-date', ep.duration || ''));
+    head.append(play, row);
+    li.append(head);
+    list.append(li);
+  });
+  syncButtons();
 }
 
 // ---- La onda (diseño del 18 dic) ----
@@ -299,6 +507,7 @@ function heroShow(i) {
   const which = ep.trailer ? t('trailer') : `${t('session').toLowerCase()} ${ep.num}`;
   $('latest-num').textContent = `${t('season')} ${ep.season}, ${which}. ${fmtLong(ep.date)}`;
   $('latest-title').textContent = ep.title;
+  heroArt();
   drawHero();
 }
 
@@ -407,6 +616,11 @@ $('mini-play').addEventListener('click', () => toggle());
 // Cada botón muestra pausa solo si su episodio es el que está sonando.
 function syncButtons() {
   const on = playing();
+  if ($('amp-play')) {
+    $('amp-play').innerHTML = glyph(on);
+    $('amp-play').setAttribute('aria-label', on ? t('pause') : t('play'));
+    $('amp-led').classList.toggle('on', on);
+  }
   const set = (btn, playing, name) => {
     btn.innerHTML = btn.classList.contains('play-lg') ? vinyl(playing) : glyph(playing);
     btn.setAttribute('aria-label', `${playing ? t('pause') : t('play')} ${name}`.trim());
@@ -416,6 +630,11 @@ function syncButtons() {
   $('mini-play').setAttribute('aria-label', on ? t('pause') : t('play'));
   set($('latest-play'), on && current === heroIdx, episodes[heroIdx] ? epName(episodes[heroIdx]) : t('theLatest'));
   items.forEach((li, j) => set(li.querySelector('.play'), on && current === j, epName(episodes[j])));
+  document.querySelectorAll('#cat-list li').forEach((li) => {
+    const j = +li.dataset.i;
+    li.classList.toggle('playing', current === j);
+    set(li.querySelector('.play'), on && current === j, epName(episodes[j]));
+  });
 }
 
 function seek(ratio) {
