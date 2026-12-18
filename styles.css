@@ -767,3 +767,15 @@ li.playing .play { color: var(--malva-txt); }
   .hero-sp { margin-left: 0; order: 2; }
   .ep-onda { display: none; }
 }
+
+/* Ancho máximo en pantallas grandes (opción 3 de Vic, 18 dic): el contenido llega hasta 1400 px y
+   queda centrado; el logo, los enlaces, la onda y la lista se alinean al mismo borde. */
+:root { --maxw: 1400px; }
+.nav, .hero {
+  padding-left: max(var(--pad), calc((100% - var(--maxw)) / 2));
+  padding-right: max(var(--pad), calc((100% - var(--maxw)) / 2));
+}
+main { max-width: calc(var(--maxw) + 2 * var(--pad)); margin: 0 auto; }
+@media (min-width: 960px) {
+  main { max-width: calc(var(--maxw) + 2 * var(--pad)); }
+}
