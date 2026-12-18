@@ -955,3 +955,18 @@ section{border-top-color:rgba(124,92,120,.55)}
 /* Logos de plataformas con el color de cada marca (Vic, 18 dic); sin las rayitas bajo "Escúchanos en" y "Contacto" */
 .pf img, .hero-pf img { filter: none; }
 .sec-title[data-sin-raya]::after { display: none; }
+/* Sin reproductor abajo (Vic, 18 dic): todo se controla desde la barra de arriba, y la página ya no
+   deja la franja negra al final. La calavera en llamas es el botón de play de la barra. */
+.player { display: none !important; }
+.amp-skull { --art-w: 50px; --art-h: 75px; width: 56px; height: 56px; border-radius: 50%; background: var(--malva); border: 1.5px solid var(--malva); overflow: visible; }
+.amp-skull .skull-play { width: 22px; height: 22px; fill: var(--ink); }
+.amp-skull:hover { background: #8a6886; }
+.amp-skull.lit { background: transparent; border-color: var(--malva); }
+.amp-skull { margin: 0 !important; }
+.amp-skull.lit { background: var(--malva); border-color: var(--malva); }
+/* La llama no se sale del círculo (Vic, 18 dic): el dibujo entero, más pequeño, centrado y recortado al círculo */
+.amp-skull { overflow: hidden; --art-w: 31px; --art-h: 46px; }
+.amp-skull .skull-clip { top: calc(50% - var(--art-h) / 2); }
+.amp-skull.lit { filter: none; }
+.amp-skull { --art-w: 36px; --art-h: 54px; }
+.amp-skull { --art-w: 41px; --art-h: 62px; }

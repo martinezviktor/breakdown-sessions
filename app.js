@@ -341,7 +341,7 @@ function heroArt() {
   <span class="amp-l"><span class="amp-k"><span class="knob" id="knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" data-i18n-label="volume" aria-label="${t('volume')}">
     <svg viewBox="0 0 120 120" aria-hidden="true"><path class="amp-ticks" d="${TICKS}"/><g class="knob-rot" id="knob-rot"><path class="knob-ridge" d="${RIDGE}" transform="translate(10 10)"/><circle cx="60" cy="60" r="31" class="knob-cap"/><path class="knob-ptr" d="M60 60 V36"/></g></svg>
   </span><span class="amp-lbl" data-i18n="volumeS">${t('volumeS')}</span></span></span>
-  <span class="amp-row">${btn('amp-prev', 'prevEp', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.prev}</svg>`)}${btn('amp-back', 'back15', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.back}</svg>`)}${btn('amp-play', 'play', glyph(false))}${btn('amp-fwd', 'fwd15', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.fwd}</svg>`)}${btn('amp-next', 'nextEp', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.next}</svg>`)}</span>
+  <span class="amp-row">${btn('amp-prev', 'prevEp', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.prev}</svg>`)}${btn('amp-back', 'back15', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.back}</svg>`)}<span class="amp-b"><span id="amp-skull-slot"></span><span class="amp-lbl" data-i18n="playS">${t('playS')}</span></span>${btn('amp-fwd', 'fwd15', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.fwd}</svg>`)}${btn('amp-next', 'nextEp', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.next}</svg>`)}</span>
   </div>`;
   const base = () => (current ?? heroIdx);
   // Anterior y siguiente siguen el orden de la lista y se saltan los tráileres.
@@ -358,7 +358,10 @@ function heroArt() {
   $('amp-next').addEventListener('click', () => go(1));
   $('amp-back').addEventListener('click', () => ensure(() => skip(-15)));
   $('amp-fwd').addEventListener('click', () => ensure(() => skip(15)));
-  $('amp-play').addEventListener('click', () => (current == null ? toggleEpisode(heroIdx) : toggle()));
+  // La calavera en llamas del reproductor de antes es ahora el play de la barra (Vic, 18 dic).
+  const sk = $('toggle');
+  sk.classList.add('amp-btn', 'amp-skull');
+  $('amp-skull-slot').replaceWith(sk);
   const knob = $('knob');
   const setVol = (v) => {
     vol = Math.max(0, Math.min(1, Math.round(v * 100) / 100));
@@ -620,8 +623,6 @@ const toggle = () => (playing() ? audio.pause() : audio.play().catch(() => {}));
 // el título (el audio sigue sonando) y desde la tira se vuelve a subir.
 function toggleEpisode(i) {
   if (current !== i) load(i);
-  document.documentElement.classList.add('has-player');
-  $('player').hidden = false;
   toggle();
 }
 // Al abrir la página suena solo el último episodio (Vic, 18 dic). Los navegadores no dejan sonar audio
@@ -634,11 +635,7 @@ function autoStart() {
   autoDone = true;
   if (/[?&]e=/.test(location.search) || current != null || !episodes[heroIdx]) return;
   const i = heroIdx;
-  const show = () => {
-    document.documentElement.classList.add('has-player');
-    $('player').hidden = false;
-    syncButtons();
-  };
+  const show = () => syncButtons();
   load(i);
   audio.play().then(show).catch(() => {
     const evs = ['pointerdown', 'pointerup', 'touchend', 'keydown'];
@@ -683,7 +680,7 @@ function seek(ratio) {
   if (isFinite(audio.duration)) audio.currentTime = Math.max(0, Math.min(1, ratio)) * audio.duration;
 }
 
-$('toggle').addEventListener('click', toggle);
+$('toggle').addEventListener('click', () => (current == null ? toggleEpisode(heroIdx) : toggle()));
 
 // Saltos de 15 segundos (botones y controles del sistema).
 function skip(seconds) {
