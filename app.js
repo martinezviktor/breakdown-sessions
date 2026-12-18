@@ -21,6 +21,7 @@ const I18N = {
     navEpisodes: "Episodios",
     navAbout: "Acerca",
     navListen: "Escuchar",
+    contact: "Contacto",
     latest: "Último episodio",
     season: "Temporada",
     archive: "Archivo",
@@ -69,6 +70,7 @@ const I18N = {
     navEpisodes: "Episodes",
     navAbout: "About",
     navListen: "Listen",
+    contact: "Contact",
     latest: "Latest episode",
     season: "Season",
     archive: "Archive",
@@ -278,29 +280,29 @@ const EMB = {
 <path class="f" d="M36 128 Q100 117 164 128 L166 158 Q100 146 34 158 Z"/>
 <path class="k" d="M100 133 l8 7 -8 7 -8 -7z M66 136 l6 5 -6 5 -6 -5z M134 136 l6 5 -6 5 -6 -5z"/>
 <circle class="f" cx="30" cy="60" r="7"/><circle class="f" cx="68" cy="46" r="7"/><circle class="a" cx="100" cy="25" r="9"/><circle class="f" cx="132" cy="46" r="7"/><circle class="f" cx="170" cy="60" r="7"/>
-<path class="l th" d="M100 58 V90"/>`,
+<path class="l th" d="M100 58 V90"/>
+<path class="brillo b1" d="M100 -5 Q102 6 113 8 Q102 10 100 21 Q98 10 87 8 Q98 6 100 -5Z"/><path class="brillo b2" d="M160 26 Q162 34 170 36 Q162 38 160 46 Q158 38 150 36 Q158 34 160 26Z"/><path class="brillo b3" d="M46 95 Q48 102 55 104 Q48 106 46 113 Q44 106 37 104 Q44 102 46 95Z"/><path class="brillo b4" d="M150 142 Q152 148 158 150 Q152 152 150 158 Q148 152 142 150 Q148 148 150 142Z"/>`,
   ley: `<path class="l" d="M20 80 V158 C52 150 82 152 100 164 C118 152 148 150 180 158 V80"/>
 <path class="l" d="M100 152 C80 138 54 136 30 144 V66 C54 58 80 60 100 74 C120 60 146 58 170 66 V144 C146 136 120 138 100 152 Z"/>
 <path class="l" d="M100 74 V152"/>
 <path class="l th" d="M42 88 C56 84 70 85 84 90 M42 104 C56 100 70 101 84 106 M42 120 C56 116 70 117 82 121 M158 88 C144 84 130 85 116 90 M158 104 C144 100 130 101 120 104 M158 120 C144 116 130 117 116 122"/>
-<path class="a" d="M116 18 L94 80 L108 80 L98 124 L126 68 L112 68 L123 18 Z" style="stroke:var(--bg)" stroke-width="5" stroke-linejoin="round"/>`,
+<path class="a rayo" d="M116 18 L94 80 L108 80 L98 124 L126 68 L112 68 L123 18 Z" style="stroke:var(--bg)" stroke-width="5" stroke-linejoin="round"/>`,
   bsi: `<g transform="rotate(-8 100 100)">
-<path class="al" d="M122 152 C128 176 160 188 176 170 C192 152 170 132 156 146 C144 160 162 184 190 180"/>
+<path class="al cinta" pathLength="100" d="M122 152 C128 176 160 188 176 170 C192 152 170 132 156 146 C144 160 162 184 190 180"/>
 <rect class="l" x="24" y="54" width="152" height="98" rx="9"/>
 <rect class="f" x="38" y="66" width="124" height="56" rx="4"/>
 <path class="k" d="M48 74 H152" style="stroke:var(--bg)" stroke-width="3"/>
 <rect class="k" x="58" y="82" width="84" height="28" rx="14"/>
-<circle class="l th" cx="78" cy="96" r="9"/><circle class="l th" cx="122" cy="96" r="9"/>
-<path class="l th" d="M78 88 v16 M70 96 h16 M122 88 v16 M114 96 h16"/>
+<g class="carrete"><circle class="l th" cx="78" cy="96" r="9"/><path class="l th" d="M78 88 v16 M70 96 h16"/></g><g class="carrete"><circle class="l th" cx="122" cy="96" r="9"/><path class="l th" d="M122 88 v16 M114 96 h16"/></g>
 <path class="l" d="M58 152 L68 130 H132 L142 152"/>
 <circle class="f" cx="35" cy="64" r="3.5"/><circle class="f" cx="165" cy="64" r="3.5"/><circle class="f" cx="35" cy="142" r="3.5"/><circle class="f" cx="165" cy="142" r="3.5"/>
 <circle class="f" cx="86" cy="142" r="4"/><circle class="f" cx="114" cy="142" r="4"/></g>`,
-  esp: `<circle class="l" cx="100" cy="100" r="78"/>
+  esp: `<g class="disco"><circle class="l" cx="100" cy="100" r="78"/>
 <path class="l th" d="M100 36 A64 64 0 0 1 164 100 M100 164 A64 64 0 0 1 36 100 M58 62 A54 54 0 0 1 82 49 M142 138 A54 54 0 0 1 118 151 M48 118 A54 54 0 0 1 46 92"/>
 <path class="l th" d="M128 40 A66 66 0 0 1 158 66" stroke-width="7"/>
 <circle class="a" cx="100" cy="100" r="30"/>
 <circle cx="100" cy="100" r="24" fill="none" style="stroke:var(--bg)" stroke-width="2"/>
-<path class="k" d="${STAR(100, 100, 17, 7)}"/>`,
+<path class="k" d="${STAR(100, 100, 17, 7)}"/></g>`,
 };
 // Panel de amplificador en el inicio (Vic, 18 dic): controla lo que suena. Perilla de volumen
 // (se gira arrastrando, con la rueda del mouse o con las flechas), episodio anterior y siguiente,
@@ -335,10 +337,9 @@ function heroArt() {
   box.dataset.st = '3';
   box.innerHTML = `<svg class="amp-frame" viewBox="0 0 600 110" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#tinta)"><rect x="4" y="4" width="592" height="102" rx="12"/></g></svg>
 <div class="amp-bar">
-  <span class="amp-k"><span class="knob" id="knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" data-i18n-label="volume" aria-label="${t('volume')}">
+  <span class="amp-l"><span class="amp-k"><span class="knob" id="knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" data-i18n-label="volume" aria-label="${t('volume')}">
     <svg viewBox="0 0 120 120" aria-hidden="true"><path class="amp-ticks" d="${TICKS}"/><g class="knob-rot" id="knob-rot"><path class="knob-ridge" d="${RIDGE}" transform="translate(10 10)"/><circle cx="60" cy="60" r="31" class="knob-cap"/><path class="knob-ptr" d="M60 60 V36"/></g></svg>
-  </span><span class="amp-lbl" data-i18n="volumeS">${t('volumeS')}</span></span>
-  <span class="amp-name"><img src="assets/logo-bs-panel.png" alt="Breakdown Sessions" width="360" height="322"></span>
+  </span><span class="amp-lbl" data-i18n="volumeS">${t('volumeS')}</span></span></span>
   <span class="amp-row">${btn('amp-prev', 'prevEp', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.prev}</svg>`)}${btn('amp-back', 'back15', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.back}</svg>`)}${btn('amp-play', 'play', glyph(false))}${btn('amp-fwd', 'fwd15', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.fwd}</svg>`)}${btn('amp-next', 'nextEp', `<svg viewBox="0 0 24 24" aria-hidden="true">${PB.next}</svg>`)}</span>
   </div>`;
   const base = () => (current ?? heroIdx);
@@ -415,6 +416,11 @@ function renderCats() {
     b.append(ic, el('span', 'cat-nm', t(key)), el('span', 'cat-ct', `${idx.length} ${t('sessions')}`));
     b.addEventListener('click', () => {
       catSel = id;
+      // En el celular no hay cursor: al tocar, la animación corre una vez.
+      b.classList.remove('go');
+      void b.offsetWidth;
+      b.classList.add('go');
+      setTimeout(() => b.classList.remove('go'), 2200);
       box.querySelectorAll('.cat').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       showCat(idx);
     });

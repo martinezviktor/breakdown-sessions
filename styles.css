@@ -894,3 +894,52 @@ section{border-top-color:rgba(124,92,120,.55)}
 .amp-lbl { font-family: "Poppins", var(--serif); font-weight: 700; font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; }
 .hero-ctrl .hero-time { font-family: "Poppins", var(--serif); font-weight: 700; font-size: 12px; letter-spacing: .07em; }
 @media (max-width: 1439px) { .hero-pf a { padding: 7px 0; font-size: 16px; } .hero-pf-t { margin-bottom: 6px; } }
+/* Play exacto al centro (Vic, 18 dic noche): tres columnas iguales a los lados, botones de ancho fijo */
+.hero-ctrl { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; column-gap: 24px; }
+.hero-art, .amp-bar { display: contents; }
+.amp-l { display: flex; align-items: center; gap: clamp(16px, 2vw, 30px); justify-self: start; }
+.amp-row { gap: clamp(10px, 1.6vw, 26px); justify-self: center; }
+.amp-b { width: 74px; }
+.amp-r { display: flex; align-items: center; justify-content: flex-end; gap: clamp(16px, 2.4vw, 40px); justify-self: end; }
+.amp-r .hero-sp { margin-left: 0; }
+@media (max-width: 1000px) {
+  .hero-ctrl { grid-template-columns: 1fr; row-gap: 14px; }
+  .amp-l { display: none; }
+  .amp-row { justify-self: stretch; justify-content: space-between; gap: 0; }
+  .amp-b { width: auto; flex: 1; }
+  .amp-r { justify-self: stretch; justify-content: space-between; }
+}
+/* Contacto al final */
+.platforms.contact a { align-items: center; }
+.pf-d { color: var(--malva-txt); font-size: .9em; }
+@media (max-width: 520px) { .pf-d { display: none; } }
+/* Barra: sin Spotify (ya está arriba). Izquierda: volumen más grande. Derecha: tiempo y logo BS (Vic, 18 dic noche) */
+.knob { width: 70px; }
+.amp-name { padding-right: 0; border-right: 0; padding-left: clamp(16px, 2vw, 30px); border-left: 2px solid rgba(237,233,225,.2); }
+.amp-name img { width: 58px; }
+@media (max-width: 1000px) { .amp-r .amp-name { display: none; } .amp-r { justify-content: center; } }
+
+/* Emblemas de Secciones: quietos, y al pasar el cursor (o al tocar) cada uno hace lo suyo (Vic, 18 dic noche).
+   Corona: brillitos. Libro: el rayo aparece y cae (la página que pasaba no le gustó a Vic). Casete: giran los carretes y se sale la cinta. Vinilo: gira.
+   Nada de var() dentro de @keyframes (Safari). */
+.cat:hover .cat-ic svg { transform: none; }
+.cat-ic .brillo { fill: #EDE9E1; transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.cat-ic .pag { fill: var(--bg); stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; transform-box: view-box; transform-origin: 100px 100px; opacity: 0; }
+.cat-ic .rayo, .cat-ic .carrete, .cat-ic .disco { transform-box: fill-box; transform-origin: center; }
+.cat-ic .disco { transform-box: view-box; transform-origin: 100px 100px; }
+.cat-ic .cinta { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.cat:is(:hover, :focus-visible, .go) .brillo { animation: bs-brillo 1.6s ease-in-out infinite; }
+.cat:is(:hover, :focus-visible, .go) .b2 { animation-delay: .35s; }
+.cat:is(:hover, :focus-visible, .go) .b3 { animation-delay: .7s; }
+.cat:is(:hover, :focus-visible, .go) .b4 { animation-delay: 1.05s; }
+.cat:is(:hover, :focus-visible, .go) .rayo { animation: bs-rayo .9s cubic-bezier(.3,0,.2,1) both; }
+.cat:is(:hover, :focus-visible, .go) .carrete { animation: bs-gira 1.2s linear infinite; }
+.cat:is(:hover, :focus-visible, .go) .cinta { animation: bs-cinta 1.4s ease-out both; }
+.cat:is(:hover, :focus-visible, .go) .disco { animation: bs-gira 2.4s linear infinite; }
+@keyframes bs-brillo { 0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; } 45% { transform: scale(1) rotate(45deg); opacity: 1; } 70% { transform: scale(.2) rotate(90deg); opacity: .6; } }
+@keyframes bs-pagina { 0% { opacity: 1; transform: scaleX(1); } 50% { opacity: 1; transform: scaleX(0); } 99% { opacity: 1; transform: scaleX(-1); } 100% { opacity: 0; transform: scaleX(-1); } }
+@keyframes bs-rayo { 0% { transform: translateY(-60px) scale(.6); opacity: 0; } 55% { transform: translateY(6px) scale(1.05); opacity: 1; } 75% { transform: translateY(-3px) scale(1); } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+@keyframes bs-gira { to { transform: rotate(360deg); } }
+@keyframes bs-cinta { 0% { stroke-dashoffset: 100; } 100% { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .cat .brillo, .cat .pag, .cat .rayo, .cat .carrete, .cat .cinta, .cat .disco { animation: none !important; } }
+.amp-k { gap: 0; } .knob { margin-bottom: -8px; }
