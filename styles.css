@@ -943,3 +943,12 @@ section{border-top-color:rgba(124,92,120,.55)}
 @keyframes bs-cinta { 0% { stroke-dashoffset: 100; } 100% { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .cat .brillo, .cat .pag, .cat .rayo, .cat .carrete, .cat .cinta, .cat .disco { animation: none !important; } }
 .amp-k { gap: 0; } .knob { margin-bottom: -8px; }
+/* "Escúchanos en" abajo solo donde la lista de arriba no cabe (celular, tablet, laptop chica) */
+#escuchar.solo-movil { display: none; }
+@media (max-width: 1180px) { #escuchar.solo-movil { display: block; } }
+@media (max-width: 1180px) { #acerca { grid-row: span 2; } #escuchar.solo-movil, #contacto { grid-column: -2 / -1; } }
+@media (max-width: 760px) { #acerca { grid-row: auto; } #escuchar.solo-movil, #contacto { grid-column: auto; } }
+/* Escúchanos en (abajo): dos columnas como la lista de arriba (Vic, 18 dic) */
+#escuchar .platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+#escuchar .platforms a { white-space: nowrap; }
+@media (max-width: 420px) { #escuchar .platforms { column-gap: 14px; } #escuchar .pf { gap: 10px; font-size: 16px; } }
