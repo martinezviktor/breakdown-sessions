@@ -28,6 +28,8 @@ const I18N = {
     seeSessions: "Ver las sesiones",
     hideSessions: "Ocultar",
     sessionNo: "Session n.º",
+    session: "Sesión",
+    spotify: "Escuchar en Spotify",
     trailer: "Tráiler",
     loading: "Cargando episodios…",
     loadError: "No se pudieron cargar los episodios. Escúchalos en Spotify o Apple Podcasts.",
@@ -59,6 +61,8 @@ const I18N = {
     seeSessions: "See the sessions",
     hideSessions: "Hide",
     sessionNo: "Session no.",
+    session: "Session",
+    spotify: "Listen on Spotify",
     trailer: "Trailer",
     loading: "Loading episodes…",
     loadError: "Couldn't load the episodes. Listen on Spotify or Apple Podcasts.",
@@ -88,6 +92,8 @@ const t = (key) => I18N[lang][key];
 
 const fmtDate = (d) => d.toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' }).replace(/\./g, '');
 
+const fmtLong = (d) => d.toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
+
 function fmtTime(s) {
   if (!isFinite(s)) return '0:00';
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = Math.floor(s % 60);
@@ -107,7 +113,7 @@ function parse(xml) {
     const itunes = (tag) => item.getElementsByTagNameNS(ITUNES, tag)[0]?.textContent.trim() || '';
     const full = text('title');
     const num = itunes('episode') || (full.match(/#(\d+)/) || [])[1] || '';
-    const title = full.replace(/^Session\s*#\d+\s*/i, '').replace(/^Breakdown Sessions\s*·\s*/i, '').trim() || full;
+    const title = full.replace(/^T\d+\s*·\s*Sesi[oó]n\s*#\d+\s*/i, '').replace(/^Session\s*#\d+\s*/i, '').replace(/^Breakdown Sessions\s*·\s*/i, '').trim() || full;
     // Los tráileres no llevan número: en la lista se marcan con la temporada (T2).
     const trailer = itunes('episodeType') === 'trailer';
     return {
@@ -211,18 +217,142 @@ function render() {
       body.hidden = !body.hidden;
       more.setAttribute('aria-expanded', String(!body.hidden));
     });
-    head.append(play, row, more);
+    const mini = el('canvas', 'ep-onda');
+    mini.dataset.i = i;
+    mini.setAttribute('aria-hidden', 'true');
+    head.append(play, row, mini, more);
     li.append(head, body);
     list.append(li);
   });
   seasons.filter((s) => s !== newest).forEach((s) => showSeason(s, false));
 
-  const latest = episodes[0];
-  $('latest-num').textContent = latest.trailer ? t('trailer') : latest.title.startsWith('Session') ? t('latest') : `${t('sessionNo')} ${latest.num}`;
-  $('latest-title').textContent = latest.title;
-  $('latest-meta').textContent = [fmtDate(latest.date), latest.duration].filter(Boolean).join(' · ');
-  $('latest').hidden = false;
+  heroShow(current ?? 0);
+  drawMinis();
 }
+
+// ---- La onda (diseño del 18 dic) ----
+// La portada muestra el episodio que está sonando (al entrar, el último). Su onda cruza la
+// pantalla: lo escuchado va en malva y se toca en cualquier punto para ir ahí. Las formas salen
+// del audio de cada episodio (assets/ondas.json, se arma con herramientas/ondas.py); si un
+// episodio nuevo todavía no está en el archivo, se dibuja una forma de muestra.
+const MALVA = '#7C5C78';
+let ONDAS = {};
+let heroIdx = 0;
+let pendingSeek = null;
+
+function waveOf(ep, n) {
+  let src = ONDAS[ep.slug];
+  if (!src) {
+    let x = [...ep.slug].reduce((a, c) => a + c.charCodeAt(0), 7);
+    const r = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+    src = Array.from({ length: 200 }, (_, k) => 25 + 55 * Math.abs(Math.sin(k / 9 + x)) * (0.6 + 0.4 * r()));
+  }
+  // La voz de un podcast deja la onda casi pareja; se estira el contraste para que se lean los
+  // cambios (silencios, risas, música) en vez de un bloque.
+  const sorted = [...src].sort((x, y) => x - y);
+  const lo = sorted[Math.floor(sorted.length * 0.05)], hi = sorted[sorted.length - 1] || 100;
+  const out = [];
+  for (let k = 0; k < n; k++) {
+    const a = Math.floor((k * src.length) / n), b = Math.max(a + 1, Math.floor(((k + 1) * src.length) / n));
+    const v = (Math.max(...src.slice(a, b)) - lo) / Math.max(1, hi - lo);
+    out.push(0.1 + 0.9 * Math.pow(Math.max(0, Math.min(1, v)), 1.8));
+  }
+  return out;
+}
+
+function paintWave(cv, bars, progress, on, off) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  if (!w || !h) return;
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  const c = cv.getContext('2d');
+  c.scale(dpr, dpr);
+  const bw = w / bars.length;
+  bars.forEach((v, k) => {
+    const bh = Math.max(2, v * h);
+    c.fillStyle = (k + 0.5) / bars.length <= progress ? on : off;
+    c.fillRect(k * bw + bw * 0.18, (h - bh) / 2, Math.max(1, bw * 0.64), bh);
+  });
+}
+
+function heroProgress() {
+  return current === heroIdx && isFinite(audio.duration) && audio.duration ? audio.currentTime / audio.duration : 0;
+}
+
+function drawHero() {
+  const ep = episodes[heroIdx];
+  if (!ep) return;
+  const cv = $('onda-cv');
+  const n = cv.clientWidth < 600 ? 70 : 170;
+  const p = heroProgress();
+  paintWave(cv, waveOf(ep, n), p, MALVA, 'rgba(237, 233, 225, .85)');
+  $('cabezal').style.left = p * 100 + '%';
+  $('onda').setAttribute('aria-valuenow', String(Math.round(p * 100)));
+  const total = current === heroIdx && isFinite(audio.duration) ? fmtTime(audio.duration) : ep.duration;
+  $('latest-meta').textContent = current === heroIdx ? `${fmtTime(audio.currentTime)} / ${total}` : total;
+}
+
+function heroShow(i) {
+  const ep = episodes[i];
+  if (!ep) return;
+  heroIdx = i;
+  const which = ep.trailer ? t('trailer') : `${t('session').toLowerCase()} ${ep.num}`;
+  $('latest-num').textContent = `${t('season')} ${ep.season}, ${which}. ${fmtLong(ep.date)}`;
+  $('latest-title').textContent = ep.title;
+  drawHero();
+}
+
+function drawMinis() {
+  document.querySelectorAll('.ep-onda').forEach((cv) => {
+    const i = +cv.dataset.i;
+    const on = current === i;
+    paintWave(cv, waveOf(episodes[i], 60), on ? 1 : 0, MALVA, 'rgba(237, 233, 225, .32)');
+  });
+}
+
+function heroSeek(ratio) {
+  ratio = Math.max(0, Math.min(1, ratio));
+  if (current !== heroIdx) {
+    pendingSeek = ratio;
+    toggleEpisode(heroIdx);
+  } else if (isFinite(audio.duration)) {
+    seek(ratio);
+    if (!playing()) toggle();
+  } else pendingSeek = ratio;
+  drawHero();
+}
+$('onda').addEventListener('click', (e) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  heroSeek((e.clientX - r.left) / r.width);
+});
+$('onda').addEventListener('keydown', (e) => {
+  if (current !== heroIdx) return;
+  if (e.key === 'ArrowRight') skip(15);
+  if (e.key === 'ArrowLeft') skip(-15);
+});
+audio.addEventListener('loadedmetadata', () => {
+  if (pendingSeek != null) {
+    seek(pendingSeek);
+    pendingSeek = null;
+  }
+  drawHero();
+});
+let resizeT;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeT);
+  resizeT = setTimeout(() => {
+    drawHero();
+    drawMinis();
+  }, 120);
+});
+fetch('assets/ondas.json')
+  .then((r) => (r.ok ? r.json() : {}))
+  .then((d) => {
+    ONDAS = d || {};
+    drawHero();
+    drawMinis();
+  })
+  .catch(() => {});
 
 function open(i, scroll) {
   const li = items[i];
@@ -242,6 +372,8 @@ function load(i) {
   $('mini-title').textContent = `${ep.tag} · ${ep.title}`;
   $('player-time').textContent = ep.duration;
   items.forEach((li, j) => li.classList.toggle('playing', j === i));
+  heroShow(i);
+  drawMinis();
   syncButtons();
   // Pantalla de bloqueo y controles del sistema: muestran el episodio en vez de un audio sin nombre.
   if ('mediaSession' in navigator) {
@@ -282,7 +414,7 @@ function syncButtons() {
   $('toggle').setAttribute('aria-label', on ? t('pause') : t('play'));
   $('mini-play').innerHTML = glyph(on);
   $('mini-play').setAttribute('aria-label', on ? t('pause') : t('play'));
-  set($('latest-play'), on && current === 0, t('theLatest'));
+  set($('latest-play'), on && current === heroIdx, episodes[heroIdx] ? epName(episodes[heroIdx]) : t('theLatest'));
   items.forEach((li, j) => set(li.querySelector('.play'), on && current === j, epName(episodes[j])));
 }
 
@@ -376,6 +508,7 @@ audio.addEventListener('ended', onStop);
 audio.addEventListener('error', onStop);
 audio.addEventListener('timeupdate', () => {
   const ratio = audio.duration ? audio.currentTime / audio.duration : 0;
+  drawHero();
   $('fill').style.width = ratio * 100 + '%';
   $('bar').setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
   // Mientras el audio aún no informa su duración, se muestra la del feed.
@@ -426,7 +559,7 @@ fetch(FEED)
     $('status').hidden = true;
     render();
     // El reproductor no se muestra ni carga nada hasta que se le da play a un episodio.
-    $('latest-play').addEventListener('click', () => toggleEpisode(0));
+    $('latest-play').addEventListener('click', () => toggleEpisode(heroIdx));
     syncButtons();
     // Los enlaces viejos /episode/<slug> llegan aquí como ?e=<slug> (ver 404.html).
     const slug = new URLSearchParams(location.search).get('e');

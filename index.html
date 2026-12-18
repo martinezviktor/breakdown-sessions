@@ -21,42 +21,45 @@ if (location.protocol === 'http:' && /(^|\.)breakdownsessions\.com$/.test(locati
 <link rel="apple-touch-icon" href="assets/icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1215g">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1218a">
 </head>
 <body>
 
 <div class="page" id="page">
 <nav class="nav" aria-label="Main">
-  <a href="#episodios" data-i18n="navEpisodes">Episodes</a>
-  <a href="#acerca" data-i18n="navAbout">About</a>
-  <a href="#escuchar" data-i18n="navListen">Listen</a>
+  <a class="nav-logo" href="#"><img src="assets/logo.jpg" alt="Breakdown Sessions" width="220" height="220"></a>
+  <div class="nav-links">
+    <a href="#episodios" data-i18n="navEpisodes">Episodes</a>
+    <a href="#acerca" data-i18n="navAbout">About</a>
+    <a href="#escuchar" data-i18n="navListen">Listen</a>
+  </div>
 </nav>
 
-<header class="hero">
-  <img class="logo" src="assets/logo.jpg" alt="Breakdown Sessions logo" width="220" height="220">
-  <div class="hero-text">
-  <h1>Breakdown Sessions</h1>
-  <p class="tagline">Podcast</p>
-
-  <div class="latest" id="latest" hidden>
-    <p class="eyebrow" id="latest-num"></p>
-    <h2 id="latest-title"></h2>
-    <button class="play play-lg" id="latest-play" type="button" aria-label="Play the latest episode"></button>
-    <p class="latest-meta" id="latest-meta"></p>
+<header class="hero" id="latest">
+  <h1 class="sr">Breakdown Sessions</h1>
+  <p class="hero-meta" id="latest-num"></p>
+  <h2 class="hero-title" id="latest-title"></h2>
+  <div class="onda" id="onda" role="slider" tabindex="0" aria-label="Position" data-i18n-label="position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <canvas id="onda-cv"></canvas>
+    <span class="cabezal" id="cabezal"></span>
   </div>
+  <div class="hero-ctrl">
+    <button class="play-sq" id="latest-play" type="button" aria-label="Play the latest episode"></button>
+    <span class="hero-time" id="latest-meta"></span>
+    <a class="hero-sp" href="https://open.spotify.com/show/2AbgpWdjDISZuOXRhizpqy" target="_blank" rel="noopener" data-i18n="spotify">Listen on Spotify</a>
   </div>
 </header>
 
 <main>
   <section id="episodios" aria-labelledby="t-episodios">
-    <h2 class="eyebrow" id="t-episodios" data-i18n="navEpisodes">Episodes</h2>
+    <h2 class="sec-title" id="t-episodios" data-i18n="navEpisodes">Episodes</h2>
     <ol class="episodes" id="episodes"></ol>
     <p class="status" id="status" data-i18n="loading">Loading episodes…</p>
   </section>
 
   <section id="acerca" aria-labelledby="t-acerca">
-    <h2 class="eyebrow" id="t-acerca" data-i18n="navAbout">About</h2>
+    <h2 class="sec-title" id="t-acerca" data-i18n="navAbout">About</h2>
     <div class="prose">
       <p data-i18n="about1">Breakdown Sessions is a Spanish-language podcast devoted to analysis and conversation about rock and metal.</p>
       <p data-i18n="about2">In each episode we explore songs, albums, and bands from different angles: songwriting, production, lyrics, context, and what's happening in the scene. We also share personal opinions, our experience as musicians, and thoughts on where the genre is today.</p>
@@ -66,7 +69,7 @@ if (location.protocol === 'http:' && /(^|\.)breakdownsessions\.com$/.test(locati
   </section>
 
   <section id="escuchar" aria-labelledby="t-escuchar">
-    <h2 class="eyebrow" id="t-escuchar" data-i18n="navListen">Listen</h2>
+    <h2 class="sec-title" id="t-escuchar" data-i18n="navListen">Listen</h2>
     <ul class="platforms">
       <li><a href="https://open.spotify.com/show/2AbgpWdjDISZuOXRhizpqy" target="_blank" rel="noopener"><span class="pf"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/spotify.svg" alt="" width="20" height="20" loading="lazy">Spotify</span></a></li>
       <li><a href="https://podcasts.apple.com/us/podcast/breakdown-sessions/id1877562839" target="_blank" rel="noopener"><span class="pf"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/applepodcasts.svg" alt="" width="20" height="20" loading="lazy">Apple Podcasts</span></a></li>
@@ -108,6 +111,7 @@ if (location.protocol === 'http:' && /(^|\.)breakdownsessions\.com$/.test(locati
   <audio id="audio" preload="none"></audio>
 </div>
 
-<script src="app.js?v=1215g"></script>
+<script src="intro.js?v=1218a"></script>
+<script src="app.js?v=1218a"></script>
 </body>
 </html>
