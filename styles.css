@@ -761,7 +761,7 @@ li.playing .play { color: var(--malva-txt); }
   .nav-links { gap: 18px; font-size: 17px; }
   .hero { min-height: 0; padding: 30px var(--pad) 48px; }
   .hero-title { font-size: clamp(34px, 9.6vw, 44px); }
-  .onda { height: 170px; margin-top: 34px; }
+  .onda { height: 130px; margin-top: 34px; }
   .hero-ctrl { flex-wrap: wrap; row-gap: 14px; }
   .hero-ctrl::after { content: ''; flex-basis: 100%; order: 1; }
   .hero-sp { margin-left: 0; order: 2; }
@@ -980,3 +980,8 @@ section{border-top-color:rgba(124,92,120,.55)}
 /* Sin la rayita morada debajo de ningun titulo (Vic, 18 dic) */
 .sec-title::after { display: none !important; }
 .pie-fondo { position: fixed; z-index: 1; display: none; background: var(--malva); pointer-events: none; }
+
+/* La onda del mismo ancho que el reproductor: empieza y termina en el borde malva de la barra (Vic, 18 dic) */
+.hero .onda { margin-left: 5px; margin-right: 5px; }
+/* En el celular, la onda igual de alta que el reproductor */
+@media (max-width: 700px) { .hero .onda { height: 137px; } }
