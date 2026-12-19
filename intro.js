@@ -34,7 +34,7 @@
   var escena = el('div', 'esc');
   var grano = el('canvas', 'grano'); grano.width = 160; grano.height = 100;
   var gx = grano.getContext('2d'), gimg = gx.createImageData(160, 100);
-  el('div', 'scan'); el('div', 'vin');
+  el('div', 'vin'); // sin las rayas horizontales de tele (Vic, 19 dic)
   function ruido(f) {
     for (var i = 0; i < gimg.data.length; i += 4) { var v = rnd(i, f) * 255; gimg.data[i] = gimg.data[i + 1] = gimg.data[i + 2] = v; gimg.data[i + 3] = 255; }
     gx.putImageData(gimg, 0, 0);

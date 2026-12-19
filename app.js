@@ -529,7 +529,10 @@ function heroShow(i) {
   if (!ep) return;
   heroIdx = i;
   const which = ep.trailer ? t('trailer') : `${t('session').toLowerCase()} ${ep.num}`;
-  $('latest-num').textContent = `${t('season')} ${ep.season}, ${which}. ${fmtLong(ep.date)}`;
+  // En partes para poder ordenarla (Vic, 19 dic): temporada, sesión y fecha.
+  const hm = $('latest-num');
+  hm.replaceChildren(el('span', 'hm-s', `${t('season')} ${ep.season}`), el('span', 'hm-e', ep.trailer ? t('trailer') : `${t('session')} ${ep.num}`), el('span', 'hm-d', fmtLong(ep.date)));
+  hm.setAttribute('aria-label', `${t('season')} ${ep.season}, ${which}. ${fmtLong(ep.date)}`);
   $('latest-title').textContent = ep.title;
   heroArt();
   placePf();
@@ -636,10 +639,15 @@ function toggleEpisode(i) {
 // antes de que la persona toque la página: si lo bloquean, arranca con el primer clic, toque o tecla
 // en cualquier parte que no sea un control (si toca un botón o un enlace, manda lo que escogió).
 // No arranca si llega con el enlace de un episodio (?e=) ni si ya escogió algo.
+// 19 dic (Vic): no suena de inmediato; espera a que termine la entrada y unos segundos más.
 let autoDone = false;
 function autoStart() {
   if (autoDone) return;
   autoDone = true;
+  const espera = () => (document.getElementById('bsx') ? setTimeout(espera, 300) : setTimeout(autoGo, 2500));
+  espera();
+}
+function autoGo() {
   if (/[?&]e=/.test(location.search) || current != null || !episodes[heroIdx]) return;
   const i = heroIdx;
   const show = () => syncButtons();

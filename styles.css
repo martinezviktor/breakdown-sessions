@@ -944,9 +944,21 @@ section{border-top-color:rgba(124,92,120,.55)}
 @media (prefers-reduced-motion: reduce) { .cat .brillo, .cat .pag, .cat .rayo, .cat .carrete, .cat .cinta, .cat .disco { animation: none !important; } }
 .amp-k { gap: 0; } .knob { margin-bottom: -8px; }
 /* "Escúchanos en" abajo solo donde la lista de arriba no cabe (celular, tablet, laptop chica) */
-#escuchar.solo-movil { display: none; }
-@media (max-width: 1180px) { #escuchar.solo-movil { display: block; } }
-@media (max-width: 1180px) { #acerca { grid-row: span 2; } #escuchar.solo-movil, #contacto { grid-column: -2 / -1; } }
+/* 19 dic (Vic): la lista de arriba estorbaba; "Escúchanos en" va abajo en todas las pantallas */
+.hero-pf { display: none !important; }
+#escuchar.solo-movil { grid-column: -2 / -1; }
+/* 19 dic (Vic): Contacto en una franja abajo de todo, con los 3 enlaces en horizontal */
+#contacto { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 8px; }
+@media (min-width: 761px) {
+  #contacto { display: flex; align-items: center; gap: 72px; padding-top: 28px; }
+  #contacto .sec-title { margin: 0; flex: none; }
+  #contacto .platforms.contact { flex: 1; }
+}
+#contacto .platforms.contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
+#contacto .platforms.contact li { border-bottom: 0; }
+#contacto .platforms.contact a { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; padding: 6px 0; }
+#contacto .pf-d { display: block; padding-left: 32px; font-size: .85em; }
+@media (max-width: 760px) { #contacto .platforms.contact { grid-template-columns: 1fr; } #contacto .platforms.contact li { border-bottom: 1px solid var(--line); } #contacto .platforms.contact a { padding: 12px 0; } }
 @media (max-width: 760px) { #acerca { grid-row: auto; } #escuchar.solo-movil, #contacto { grid-column: auto; } }
 /* Escúchanos en (abajo): dos columnas como la lista de arriba (Vic, 18 dic) */
 #escuchar .platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
@@ -1010,3 +1022,14 @@ section{border-top-color:rgba(124,92,120,.55)}
   72%, 100% { stroke-dashoffset: 0; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .cat .pluma, .cat .linea { animation: none !important; } }
+
+/* Línea de temporada, opción B de Vic (19 dic): temporada, sesión y fecha separadas con rayitas malva */
+.hero-meta { display: flex; align-items: center; flex-wrap: wrap; row-gap: 4px; margin-bottom: 18px; font-size: 17px; }
+.hero-meta span { display: inline-flex; align-items: center; }
+.hero-meta span + span::before { content: ""; width: 1px; height: 16px; background: var(--malva); margin: 0 16px; }
+.hero-meta .hm-s { color: var(--malva-txt); }
+.hero-meta .hm-e { color: #EDE9E1; }
+.hero-meta .hm-d { color: rgba(237,233,225,.6); }
+/* 19 dic (Vic): "Escúchanos en" un poco más a la derecha */
+@media (min-width: 761px) { #escuchar.solo-movil { padding-left: 56px; } }
+@media (max-width: 520px) { .hero-meta .hm-d { flex-basis: 100%; } .hero-meta .hm-d::before { display: none; } }
