@@ -958,7 +958,7 @@ section{border-top-color:rgba(124,92,120,.55)}
 #contacto .platforms.contact li { border-bottom: 0; }
 #contacto .platforms.contact a { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; padding: 6px 0; }
 #contacto .pf-d { display: block; padding-left: 32px; font-size: .85em; }
-@media (max-width: 760px) { #contacto .platforms.contact { grid-template-columns: 1fr; } #contacto .platforms.contact li { border-bottom: 1px solid var(--line); } #contacto .platforms.contact a { padding: 12px 0; } }
+@media (max-width: 760px) { #contacto .platforms.contact { grid-template-columns: 1fr; } #contacto .platforms.contact li { border-bottom: 1px solid var(--line); } #contacto .platforms.contact a { padding: 12px 0; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; } #contacto .pf-d { padding-left: 0; text-align: right; font-size: .8em; min-width: 0; overflow-wrap: anywhere; } }
 @media (max-width: 760px) { #acerca { grid-row: auto; } #escuchar.solo-movil, #contacto { grid-column: auto; } }
 /* Escúchanos en (abajo): dos columnas como la lista de arriba (Vic, 18 dic) */
 #escuchar .platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
