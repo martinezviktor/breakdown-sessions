@@ -900,3 +900,29 @@ document.getElementById('episodes').addEventListener('mouseout', (e) => {
   const cv = row && row.querySelector('.ep-onda');
   if (cv && !row.contains(e.relatedTarget)) sweepMini(cv, 0);
 });
+
+/* Rebote del final en el iPhone: Safari muestra lo que hay detrás de la página (negro).
+   Una capa malva fija va detrás del contenido, desde donde empieza el pie hasta abajo,
+   así al jalar hacia arriba se ve malva (Vic, 18 dic). */
+(() => {
+  const pg = document.getElementById('page'), pie = document.querySelector('.footer');
+  if (!pg || !pie) return;
+  const capa = document.createElement('div');
+  capa.className = 'pie-fondo';
+  pg.before(capa);
+  let rq = 0;
+  const poner = () => {
+    rq = 0;
+    const r = pie.getBoundingClientRect(), p = pg.getBoundingClientRect();
+    if (r.top >= p.bottom) { capa.style.display = 'none'; return; }
+    capa.style.display = 'block';
+    capa.style.left = p.left + 'px';
+    capa.style.width = p.width + 'px';
+    capa.style.top = Math.max(p.top, r.top + 1) + 'px';
+    capa.style.height = Math.max(0, p.bottom - Math.max(p.top, r.top + 1)) + 'px';
+  };
+  const pedir = () => { if (!rq) rq = requestAnimationFrame(poner); };
+  pg.addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedir);
+  poner();
+})();

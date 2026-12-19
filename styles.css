@@ -976,3 +976,7 @@ section{border-top-color:rgba(124,92,120,.55)}
 /* Al jalar hacia arriba en el celular (rebote al final), se ve el malva del pie y no negro.
    La sombra no agranda el largo de la pagina: solo se ve durante el rebote. */
 .footer { box-shadow: 0 100vh 0 100vh var(--malva); }
+
+/* Sin la rayita morada debajo de ningun titulo (Vic, 18 dic) */
+.sec-title::after { display: none !important; }
+.pie-fondo { position: fixed; z-index: 1; display: none; background: var(--malva); pointer-events: none; }
