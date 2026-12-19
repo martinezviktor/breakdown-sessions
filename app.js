@@ -135,8 +135,10 @@ function fmtTime(s) {
 // El feed trae HTML en la descripción: se conserva solo el texto, párrafo por párrafo.
 function paragraphs(html) {
   const doc = new DOMParser().parseFromString(html || '', 'text/html');
-  const blocks = [...doc.body.querySelectorAll('p, li')].map((n) => n.textContent.trim()).filter(Boolean);
-  return blocks.length ? blocks : [doc.body.textContent.trim()].filter(Boolean);
+  // TikTok ya no se usa (Vic, 18 dic): se quita de las descripciones aunque venga en el feed.
+  const sinTikTok = (s) => s.replace(/\s*TikTok\s*:?\s*@?[\w.]*/gi, '').trim();
+  const blocks = [...doc.body.querySelectorAll('p, li')].map((n) => sinTikTok(n.textContent)).filter(Boolean);
+  return blocks.length ? blocks : [sinTikTok(doc.body.textContent)].filter(Boolean);
 }
 
 function parse(xml) {
