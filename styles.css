@@ -972,3 +972,7 @@ section{border-top-color:rgba(124,92,120,.55)}
 .amp-skull { --art-w: 41px; --art-h: 62px; }
 .amp-skull .skull-clip { top: calc(50% - var(--art-h) / 2 - 6px); }
 .amp-skull .skull-play { transform: translate(-53%, -50%); }
+
+/* Al jalar hacia arriba en el celular (rebote al final), se ve el malva del pie y no negro.
+   La sombra no agranda el largo de la pagina: solo se ve durante el rebote. */
+.footer { box-shadow: 0 100vh 0 100vh var(--malva); }
