@@ -985,3 +985,28 @@ section{border-top-color:rgba(124,92,120,.55)}
 .hero .onda { margin-left: 5px; margin-right: 5px; }
 /* En el celular, la onda igual de alta que el reproductor */
 @media (max-width: 700px) { .hero .onda { height: 137px; } }
+
+/* Leyendas: la pluma (en vez del rayo) borra la última línea de la página derecha y la vuelve a escribir (Vic, 19 dic) */
+.cat-ic .pluma { transform-box: view-box; transform-origin: 108px 132px; }
+.cat-ic .linea { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.cat:is(:hover, :focus-visible, .go) .pluma { animation: bs-escribe 2s ease-in-out both; }
+.cat:is(:hover, :focus-visible, .go) .linea { animation: bs-linea 2s linear both; }
+@keyframes bs-escribe {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  12% { transform: translate(3px, -22px) rotate(-4deg); }
+  22% { transform: translate(8px, -10px) rotate(0deg); }
+  34% { transform: translate(18px, -13px) rotate(2deg); }
+  46% { transform: translate(28px, -12px) rotate(-1deg); }
+  58% { transform: translate(38px, -15px) rotate(2deg); }
+  72% { transform: translate(50px, -12px) rotate(0deg); }
+  84% { transform: translate(50px, -26px) rotate(-4deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes bs-linea {
+  0% { stroke-dashoffset: 0; opacity: 1; }
+  10% { stroke-dashoffset: 0; opacity: 0; }
+  11% { stroke-dashoffset: 100; opacity: 1; }
+  22% { stroke-dashoffset: 100; }
+  72%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .cat .pluma, .cat .linea { animation: none !important; } }
