@@ -140,13 +140,13 @@ var POS6 = PAL6.map(function (p, i) {   // fila y columna donde aparece cada pal
       ctx.save(); ctx.beginPath(); ctx.rect(0, cy - hh, W, hh * 2); ctx.clip();
       if (t < T_LOGO) {
         var cur = CORTES[corteEn(t)], q = t - cur[1], n = corteEn(t);
-        var golpe = 1 - eo(q / 0.14), tiembla = Math.max(0, 1 - q / 0.09), zoom = 1.08 + 0.16 * golpe;
-        var sx = (rnd(n, 1) - .5) * W * 0.05 * tiembla, sy = (rnd(n, 2) - .5) * W * 0.05 * tiembla;
+        var golpe = 1 - eo(q / 0.14), tiembla = Math.max(0, 1 - q / 0.09), zoom = 1.04 + 0.02 * golpe;
+        var sx = (rnd(n, 1) - .5) * W * 0.003 * tiembla, sy = (rnd(n, 2) - .5) * W * 0.003 * tiembla;
         var im = lista(IMG[cur[0]]) ? IMG[cur[0]] : ultima;
         if (im) { ultima = im; ctx.save(); ctx.translate(sx, sy); cubrir(im, -W * .03, -H * .03, W * 1.06, H * 1.06, zoom, .5, .45); ctx.restore(); }
         var fl = Math.max(0, 1 - q / 0.05); if (fl > 0) { ctx.fillStyle = 'rgba(237,233,225,' + fl * .3 + ')'; ctx.fillRect(0, 0, W, H); }
       } else {
-        var ql = t - T_LOGO, sac = Math.max(0, 1 - ql / 0.4), amp = W * 0.035 * sac * sac;
+        var ql = t - T_LOGO, sac = Math.max(0, 1 - ql / 0.4), amp = W * 0.01 * sac * sac;
         var lx = (rnd(Math.floor(ql * 60), 4) - .5) * 2 * amp, ly = (rnd(Math.floor(ql * 60), 5) - .5) * 2 * amp;
         var lw = Math.min(W * 0.82, H * 0.5), esc = 1 + 0.35 * (1 - eo5(ql / 0.16)) - 0.04 * eo((ql - 0.16) / 1.0);
         if (lista(IMG.logo)) { ctx.save(); ctx.globalCompositeOperation = 'lighten';
