@@ -465,7 +465,7 @@ function showCat(idx) {
 // ---- La onda (diseño del 18 dic) ----
 // La portada muestra el episodio que está sonando (al entrar, el último). Su onda cruza la
 // pantalla: lo escuchado va en malva y se toca en cualquier punto para ir ahí. Las formas salen
-// del audio de cada episodio (assets/ondas.json, se arma con herramientas/ondas.py); si un
+// del audio de cada episodio (assets/ondas.json, se arma con .herramientas/ondas.py); si un
 // episodio nuevo todavía no está en el archivo, se dibuja una forma de muestra.
 const MALVA = '#7C5C78';
 let ONDAS = {};

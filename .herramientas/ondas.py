@@ -1,6 +1,6 @@
 # Saca la forma de onda de cada episodio del feed y la guarda en assets/ondas.json
 # (200 barras por episodio, de 0 a 100). Correrlo cada vez que salga un episodio nuevo:
-#   python herramientas/ondas.py RUTA_A_FFMPEG
+#   python .herramientas/ondas.py RUTA_A_FFMPEG
 # Los episodios que ya están en el archivo no se vuelven a bajar.
 import wave, json, os, re, subprocess, sys, tempfile, urllib.request, array, html
 
