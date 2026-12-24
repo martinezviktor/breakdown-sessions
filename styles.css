@@ -1033,3 +1033,7 @@ section{border-top-color:rgba(124,92,120,.55)}
 /* 19 dic (Vic): "Escúchanos en" un poco más a la derecha */
 @media (min-width: 761px) { #escuchar.solo-movil { padding-left: 56px; } }
 @media (max-width: 520px) { .hero-meta .hm-d { flex-basis: 100%; } .hero-meta .hm-d::before { display: none; } }
+
+/* Eslogan (Vic, 23 dic 2026) */
+.prose .lema { font-family: 'Special Elite', 'Courier New', monospace; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; }
+.prose p { text-wrap: pretty; }
