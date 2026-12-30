@@ -33,7 +33,7 @@ const X=(a,b)=>ING?b:a,ses=e=>X(e.s,e.s.replace('Temporada','Season').replace('S
 function idioma(){document.documentElement.lang=X('es','en');document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.es??=e.textContent;e.textContent=X(e.dataset.es,e.dataset.en)});document.querySelectorAll('[data-len]').forEach(e=>{e.dataset.les??=e.getAttribute('aria-label');e.setAttribute('aria-label',X(e.dataset.les,e.dataset.len))});document.querySelectorAll('#idioma button').forEach(b=>b.setAttribute('aria-pressed',b.lang==X('es','en')));$('menu').textContent=$('nav-l').classList.contains('abierto')?X('Cerrar','Close'):X('Men\u00fa','Menu')}
 $('idioma').onclick=e=>{const b=e.target.closest('button');if(!b||(b.lang=='en')==ING)return;ING=!ING;try{localStorage.setItem('lang',X('es','en'))}catch{}idioma();if(!E.length)return;cerrar();guardar();pu='';poner();const n=temp;temp=0;temporada(n);sonar(st.on)};
 // ---- volumen
-function volumen(v){st.vol=Math.max(0,Math.min(10,v));audio.volume=(st.vol/10)**1.6;marcas.forEach(m=>m.style.transform=`rotate(${-135+27*st.vol}deg)`);per.setAttribute('aria-valuenow',st.vol.toFixed(1))}
+function volumen(v){st.vol=Math.max(0,Math.min(10,v));audio.volume=(st.vol/10)**1.6*(st.f??1);marcas.forEach(m=>m.style.transform=`rotate(${-135+27*st.vol}deg)`);per.setAttribute('aria-valuenow',st.vol.toFixed(1))}
 {let d=null;per.onpointerdown=e=>{d=[e.clientX,e.clientY,st.vol];per.setPointerCapture(e.pointerId)};per.onpointermove=e=>{if(d)volumen(d[2]+((d[1]-e.clientY)+(e.clientX-d[0]))/16)};per.onpointerup=per.onpointercancel=()=>d=null;
 per.addEventListener('wheel',e=>{e.preventDefault();volumen(st.vol-Math.sign(e.deltaY)*.4)},{passive:false});per.onkeydown=e=>{const s={ArrowUp:.5,ArrowRight:.5,ArrowDown:-.5,ArrowLeft:-.5}[e.key];if(s){e.preventDefault();volumen(st.vol+s)}}}
 // ---- sesiones
@@ -48,7 +48,16 @@ async function niveles(){const g=E[i0]?.slug;nivel=null;if(!g)return;if(!(g in v
 function cargar(){if(cargado!=i0){cargado=i0;if(!SIM)audio.src=E[i0].src;if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:E[i0].t,artist:'Breakdown Sessions'})}}
 function sonar(si){st.on=si;document.body.classList.toggle('sonando',si);teclas[2].classList.toggle('on',si);teclas[2].setAttribute('aria-label',si?X('Pausa','Pause'):X('Reproducir','Play'));pie()}
 function play(){if(!E.length)return;if(SIM)return sonar(!st.on);cargar();audio.paused?audio.play().catch(()=>{}):audio.pause()}
-audio.onplay=()=>sonar(true);audio.onpause=()=>sonar(false);audio.onended=()=>{sonar(false);cambiar(-1)};
+const cebo=()=>audio.src.startsWith('blob:');audio.onplay=()=>cebo()||sonar(true);audio.onpause=()=>cebo()||sonar(false);audio.onended=()=>{if(cebo())return;sonar(false);cambiar(-1)};
+// a los 15 segundos de abrir la pagina arranca sola la ultima sesion (pedido de Vic, 29 dic); no con el enlace de una sesion (?e=).
+// Si el navegador no deja sonar sin un toque, arranca con el primer toque despues de los 15 s.
+if(!SIM&&!q.has('e')){let fin=false,lista_=false;const NO='.tecla,a,.bt,#idioma,#menu,#l-oir,#perilla',ev=['pointerup','keydown'];
+ const parar=()=>{fin=true;ev.forEach(x=>removeEventListener(x,toque,true))},suena=()=>{if(!cebo())parar()};audio.addEventListener('play',suena);teclas.forEach(b=>b.addEventListener('click',parar));
+ const arrancar=()=>{if(fin||!E.length)return;st.f=0;volumen(st.vol);cargar();audio.play().then(()=>{parar();const a=performance.now(),s=()=>{st.f=Math.min(1,(performance.now()-a)/1800);volumen(st.vol);if(st.f<1)setTimeout(s,40)};s()}).catch(()=>{st.f=1;volumen(st.vol)})};
+ // un toque antes de tiempo deja listo el permiso con un instante de silencio (hace falta en iPhone)
+ let puesto=false;const silencio=()=>{if(puesto||cargado>=0)return;puesto=true;const b=new Uint8Array(844),d=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');d.setUint32(4,836,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,800,true);b.fill(128,44);audio.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));audio.play().catch(()=>{puesto=false})};
+ const toque=e=>{if(fin||e.target.closest?.(NO)||e.key=='Tab')return;lista_?arrancar():silencio()};ev.forEach(x=>addEventListener(x,toque,true));
+ let g0=0;const hora=()=>{if(fin)return;if(document.hidden)return document.addEventListener('visibilitychange',hora,{once:true});const g=window.golpes||0;if(!E.length||g!=g0){g0=g;return setTimeout(hora,3000)}lista_=true;arrancar()};setTimeout(()=>{g0=window.golpes||0},9000);setTimeout(hora,Math.max(0,15000-performance.now()))}
 function cambiar(d){const j=i0+d;if(j<0||j>=E.length)return;const seguir=st.on;st.imp=-14;i0=j;st.sim=0;$('hoja').classList.add('cambia');setTimeout(poner,SIM?0:230);setTimeout(()=>$('hoja').classList.remove('cambia'),SIM?0:260);niveles();if(!SIM&&(seguir||cargado>=0)){cargar();if(seguir)audio.play().catch(()=>{})}}
 function saltar(s){if(cargado!=i0&&!SIM)return;const T=Math.max(0,Math.min(dur()-1,ahora()+s));SIM?st.sim=T:audio.currentTime=T;st.imp=Math.sign(s)*11;pie()}
 const F=[()=>cambiar(1),()=>saltar(-15),play,()=>saltar(15),()=>cambiar(-1)];teclas.forEach((t,n)=>t.onclick=F[n]);
