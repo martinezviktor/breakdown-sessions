@@ -1,7 +1,7 @@
 // Grabadora de Breakdown Sessions: las capas salen de la escena 3D (Cv.py) y aqui se mueven.
 const FEED='https://feeds.captivate.fm/breakdown-sessions/',$=i=>document.getElementById(i),q=new URLSearchParams(location.search),SIM=q.has('sim');
 // en telefono la grabadora es otra foto, vertical (CvT.py): cada grupo de piezas se corre y crece
-const QM='(max-width:760px),(orientation:portrait) and (max-width:1100px)',MOV=matchMedia(QM).matches,DIR=MOV?'img/tel/':'img/';document.body.classList.toggle('mov',MOV);$('base').src=DIR+'base.webp?6';
+const QM='(max-width:760px),(orientation:portrait) and (max-width:1100px)',MOV=matchMedia(QM).matches,DIR=MOV?'img/tel/':'img/';document.body.classList.toggle('mov',MOV);$('base').src=DIR+'base.webp?7';
 const pr=MOV?(x,y,z)=>{const s=2200/(36/32*(47-z));return[500+s*x,1100-s*(y+13.4),s]}:(x,y,z)=>{const s=2000/(36/32*(30-z));return[1000+s*x,600+186.667-s*(y+2.6),s]};
 const TF=MOV?{v0:[-9.85,-3.3,-5.35,-17.05,2.1],v1:[-6.05,-3.3,5.35,-17.05,2.1],t:[.14,-3.15,0,-23,2.5],p:[6.15,-3.15,-5.6,-30.55,2.15],l:[8.25,-3.15,0,-30.55,2.15]}:{},KR=MOV?1.5:1;
 const tf=(g,x,y,z)=>{const t=TF[g];return t?[t[2]+t[4]*(x-t[0]),t[3]+t[4]*(y-t[1]),.19*(1-t[4])+t[4]*z,t[4]]:[x,y,z,1]},cg=(e,g,x,y,z,w,h)=>{const[X,Y,Z,q]=tf(g,x,y,z);caja(e,X,Y,Z,w*q,h*q)};
