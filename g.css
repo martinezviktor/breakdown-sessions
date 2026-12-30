@@ -32,7 +32,7 @@ html{scroll-behavior:smooth;scrollbar-width:none}html::-webkit-scrollbar{display
 .vu{overflow:hidden;pointer-events:none}
 .vu i{position:absolute;width:2.6px;margin-left:-1.3px;background:#161210;border-radius:2px;transform-origin:50% 100%;box-shadow:5px 3px 4px #0005}
 .carrete{border-radius:50%;cursor:grab;touch-action:none}.carrete:active{cursor:grabbing}
-.tecla,.piloto{padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tecla,.piloto{padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .tecla::before,.piloto{background:url(img/abajo.webp?6) no-repeat}
 .tecla.play::before{-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
 .tecla.play::before,.piloto{background-image:url(img/suena.webp?6)}

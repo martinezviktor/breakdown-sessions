@@ -45,23 +45,26 @@ function poner(){const e=E[i0];marcar();$('h-sesion').textContent=ses(e);{const 
 let pu='';function pie(){const e=E[i0];if(!e)return;const T=ahora();const x=cargando()?X('Cargando…','Loading…'):T>0||st.on?`${hms(T)} / ${hms(dur())}`:`${e.f.toLocaleDateString(X('es-CO','en-US'),{day:'numeric',month:'long',year:'numeric'})} \u00a0·\u00a0 ${hms(e.d)}`;if(x!=pu)$('h-pie').textContent=pu=x}
 const dur=()=>(cargado==i0&&isFinite(audio.duration)&&audio.duration)||E[i0]?.d||1,ahora=()=>SIM?st.sim:cargado==i0?audio.currentTime:0;
 async function niveles(){const g=E[i0]?.slug;nivel=null;if(!g)return;if(!(g in voz))voz[g]=await fetch(`voz/${g}.txt`).then(r=>r.ok&&!/html/.test(r.headers.get('content-type'))?r.text():'').catch(()=>'');if(E[i0]?.slug==g&&voz[g])nivel=Uint8Array.from(atob(voz[g].trim()),x=>x.charCodeAt(0))}
-function cargar(){if(cargado!=i0){cargado=i0;if(!SIM)audio.src=E[i0].src;if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:E[i0].t,artist:'Breakdown Sessions'})}}
+function cargar(){if(cargado!=i0){cargado=i0;desde=0;if(!SIM)audio.src=E[i0].src;if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:E[i0].t,artist:'Breakdown Sessions'})}}
 function sonar(si){st.on=si;document.body.classList.toggle('sonando',si);teclas[2].classList.toggle('on',si);teclas[2].setAttribute('aria-label',si?X('Pausa','Pause'):X('Reproducir','Play'));pie()}
 // Mientras el audio carga, otro toque no lo pausa: la gente vuelve a tocar porque todavia no oye nada. Lo mismo si acaba de arrancar sola.
 // quiere = la persona quiere oir. Si el telefono corta el audio en los primeros segundos sin que nadie lo pida, se vuelve a prender; despues no, para no sonar por el parlante si se sueltan los audifonos.
 let quiere=false,rein=0,desde=0,pedido=0,sono=0,sola=0;function pedir(){quiere=true;pedido=performance.now();sono=0;const p=audio.play();pie();return p}
 const cargando=()=>st.on&&!sono&&!audio.paused;
 function play(){if(!E.length)return;if(SIM)return sonar(!st.on);cargar();const t=performance.now();
- if(audio.paused)return void pedir().catch(()=>{});
- if(cargando()){if(t-pedido>12000){audio.load();pedir().catch(()=>{})}return}
- if(sola&&t-sola<5000){sola=0;return}
+ rein=0;if(audio.error)return recargar();
+ if(audio.paused){sola=0;return void pedir().catch(()=>{})}
+ if(sono&&sono-pedido>1200&&t-sono<900)return; // tardo en cargar y el toque llego justo cuando empezo a sonar
+ if(cargando()){sola=0;if(t-pedido>12000){audio.load();pedir().catch(()=>{})}return}
+ if(sola&&t-sola<3000){sola=0;return}
  parar_()}
-function parar_(){quiere=false;rein=0;audio.pause()}
+function recargar(){const T=desde;audio.load();if(T>1)audio.addEventListener('loadedmetadata',()=>{audio.currentTime=T},{once:true});pedir().catch(()=>{quiere=false})}
+function parar_(){sola=0;quiere=false;rein=0;audio.pause()}
 function revive(){if(!quiere||audio.ended||document.hidden||rein>=3)return;rein++;setTimeout(()=>{if(quiere&&audio.paused&&!document.hidden){const s=rein;pedir().catch(()=>{quiere=false});rein=s}},350*rein)}
-audio.addEventListener('error',()=>{if(cebo()||!quiere||rein>=3)return;const T=desde;rein++;setTimeout(()=>{if(!quiere)return;audio.load();if(T>1)audio.addEventListener('loadedmetadata',()=>{audio.currentTime=T},{once:true});pedir().catch(()=>{quiere=false})},900*rein)});
+audio.addEventListener('error',()=>{if(cebo()||!quiere)return;if(rein>=3){parar_();return sonar(false)}rein++;setTimeout(()=>{if(quiere)recargar()},900*rein)});
 audio.addEventListener('timeupdate',()=>{if(!cebo()&&audio.currentTime>0){desde=audio.currentTime;if(rein&&sono&&performance.now()-sono>15000)rein=0}});
 if('mediaSession'in navigator)for(const[a,f]of[['play',()=>{if(audio.paused)pedir().catch(()=>{})}],['pause',()=>parar_()],['seekbackward',()=>saltar(-15)],['seekforward',()=>saltar(15)]])try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}
-audio.addEventListener('playing',()=>{if(cebo())return;sono=performance.now();if(sola)sola=sono;pie()});
+audio.addEventListener('playing',()=>{if(cebo())return;const pri=!sono;sono=performance.now();if(sola&&pri)sola=sono;pie()});
 const cebo=()=>audio.src.startsWith('blob:');audio.onplay=()=>cebo()||sonar(true);audio.onpause=()=>{if(cebo())return;const c=!sono||performance.now()-sono<9000;sonar(false);if(c)revive()};audio.onended=()=>{if(cebo())return;quiere=false;sonar(false);cambiar(-1)};
 // a los 10 segundos de abrir la pagina arranca sola la ultima sesion (pedido de Vic, 29 dic); no con el enlace de una sesion (?e=).
 // Si el navegador no deja sonar sin un toque, arranca con el primer toque despues de los 10 s.
