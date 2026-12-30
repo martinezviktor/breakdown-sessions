@@ -5,6 +5,12 @@ const Q=location.search,fuera=()=>{I.remove();document.documentElement.classList
 if(/[?&]sin\b/.test(Q)||location.hash.length>1)return fuera();
 document.documentElement.classList.add('con-ini');I.style.animation='none';
 const COR=[8,12,13,14,14,12,12,10,9,8,8,8,7,5,3,3,4,5,5,6,5,5,4,6,4,3,4,4,2,3,2,2,4,5,4,4,3,1,1,1,3,3,3,2,1,2,3,3,4,4,6,6,6,5,5,5,4,3,2,2,0,1,2,2,4,4,5,7,6,5,7,7,8,7,5,6,7,7,8,7,6,4,4,6,7,6,4,4,4,4,3,5,7,8,9,7,6,6,6,6,5,6,7,8,8,5,4,3,1,0,-2,-3,-5,-8,-9,-9,-11,-10,-8,-6,-7,-6,-7,-7,-6,-4,-2,0,2,1,1,0,-2,-3,-3,-3,-3,-2,-2,-2,-4,-7,-9,-9,-8,-7,-5,-4,-6,-3,-2,1,1,3,1,1,1,0,-1,1,3,4,5,4,6,5,4,4,6,9,10,11,13,13,16,18,19,19,19,19,21,21,21,21,23,24,22,22,20,19,18,19,20,20,22,22,21,20,22,22,19,19,18,18,19,19,18,17,13,12,10,6,5,6,6,6,6,6,5,5,6,3,3,1,-1,0,1,1,2,1,2,3,2,1,0,-1,-2,-3,-3,-4,-5,-6,-7,-8,-7,-7,-5,-5,-3,-2,-2,-3,-3,0,0,0,1,0,-1,0,0,1,1,1,2,6,6,7,8,6,7,7,9,11,10,5,5,4,4,2,2,3,3,4,4,3,4,4,3,3,3,3,3,3,3,3,2,1,-2,-2,-3,-4,-5,-6,-6,-6,-8,-10,-11,-12,-13,-12,-12,-13,-14,-15,-15,-15,-15,-15,-15,-16,-16,-16,-16,-17,-17,-18,-20,-21,-22,-24,-23,-22,-21,-22,-23,-21,-23,-26,-27,-25,-23,-22,-22,-22,-22,-22,-24,-25,-26,-27,-27,-27,-26,-24,-22,-21,-20,-16,-15,-16,-16,-14,-10,-8,-8,-8,-7,-7,-6,-7,-10,-11,-11,-11,-11,-9,-9,-9,-9,-8,-9,-10,-11,-10,-9,-8,-5,-4,-4,-3,-3,0,1,5,4,4,5,8],T0=performance.now(),VE=1300,MAX=5200,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,logo=I.querySelector('img'),pap=new Image;pap.src='img/ini-papel.webp';const arr=new Image;arr.src='img/ini-arrugas.webp';
+// sonido de la entrada: Harper dice el nombre y el papel suena con cada tiron. Si el navegador no deja sonar sin un toque, suena solo si tocan la hoja.
+const RO=1.42,AC=window.AudioContext||window.webkitAudioContext;let ac=null,vol=null,son=null,listo=false,pide=0;
+if(AC&&!quieto&&!/[?&]iniver/.test(Q))try{ac=new AC;vol=ac.createGain();vol.connect(ac.destination);son=Promise.all(['voz','papel'].map(n=>fetch('son/entrada-'+n+'.mp3?4').then(r=>r.arrayBuffer()).then(b=>new Promise((s,f)=>ac.decodeAudioData(b,s,f))))).then(b=>(listo=true,b));son.catch(()=>{ac=null})}catch(e){ac=null}
+const suena=()=>!!ac&&ac.state=='running'&&listo,abre=()=>{if(ac&&ac.state!='running')ac.resume().catch(()=>{})};abre();
+function sonido(){son.then(([v,p])=>{const h=ac.currentTime+.03;[[v,.74,0],[p,1,RO]].forEach(([b,g,t])=>{const s=ac.createBufferSource(),k=ac.createGain();s.buffer=b;k.gain.value=g;s.connect(k);k.connect(vol);s.start(h+t)})})}
+function calla(){if(ac&&vol)try{vol.gain.setTargetAtTime(0,ac.currentTime,.05)}catch(e){}}
 let ya=false,fija=false,cv,g,W,H,D,hojas,t1=0;
 const sem=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})(),fino=Array.from({length:4096},sem);
 // linea por donde se rompe: la misma forma del papel rasgado de la pagina, con fibra fina encima
@@ -45,13 +51,16 @@ function pinta(n,m,va){const al=k=>(fino[(m*37+k*101+5)&4095]*2-1)*.85,q=D*(W/D<
  g.globalCompositeOperation='source-atop';
  if(arr.naturalWidth){const e=D*(W/D<760?.8:1.25),p=g.createPattern(arr,'repeat');g.save();g.globalAlpha=n<0?.55:.95;g.translate((al(5)+1)*(n<0?14:300)*D,(al(6)+1)*(n<0?14:300)*D);g.scale(e,e);g.fillStyle=p;g.fillRect(-900,-900,W/e+1800,H/e+1800);g.restore()}
  const lu=al(7);g.globalAlpha=Math.abs(lu)*.05;g.fillStyle=lu>0?'#efe6da':'#000';g.fillRect(0,0,W,H);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
-let hecho=false;const oir=['pointerdown','keydown','wheel','touchmove'];
-function fin(){if(hecho)return;hecho=true;oir.forEach(e=>removeEventListener(e,salta,true));fuera()}
-let rompio=false;
-function rompe(){if(rompio)return;if(quieto){t1=1;I.classList.add('apaga');return setTimeout(fin,380)}if(!hojas)return fin();rompio=true;t1=performance.now();setTimeout(fin,3600)}
-function salta(){if(rompio&&performance.now()-t1>250)return fin();ya=true}
+let hecho=false;const oir=['pointerup','touchend','click','keydown','wheel'];
+function fin(){if(hecho)return;hecho=true;oir.forEach(e=>removeEventListener(e,salta,true));fuera();if(ac)setTimeout(()=>ac.close().catch(()=>{}),2500)}
+let rompio=false,ini=0,toco=0;
+function rompe(){if(rompio)return;if(quieto){t1=1;I.classList.add('apaga');return setTimeout(fin,380)}if(!hojas)return fin();rompio=true;const v=suena()?RO*1000+30:0;ini=performance.now();t1=ini+v;if(v)sonido();setTimeout(fin,3600+v)}
+function salta(e){if(rompio){if(performance.now()-ini>450){calla();fin()}return}if(e.type!='wheel')abre();ya=true;toco=toco||performance.now()}
 oir.forEach(e=>addEventListener(e,salta,{capture:true,passive:true}));
 let lg=0;logo.decode().then(()=>{lg=performance.now();I.classList.add('ve');if(!quieto&&!fija)setTimeout(()=>{if(hecho||hojas)return;try{armar();t1=performance.now()+1e5;requestAnimationFrame(cuadro)}catch(e){}},260)},()=>{lg=T0});
 if(/[?&]iniver/.test(Q)){fija=true;window.iniVer=v=>{if(!hojas)armar();fija=true;t1=1;ult=null;cuadro(1+v*1000);return FIN};return}
-(function espera(){const t=performance.now();if(t-T0>MAX&&!lg)return fin();if(lg&&(window.lista==1||t-T0>MAX)&&(ya||t-lg>VE)&&(hojas||quieto||t-lg>2500))return rompe();setTimeout(espera,40)})();
+(function espera(){const t=performance.now();if(t-T0>MAX&&!lg)return fin();if(lg&&(window.lista==1||t-T0>MAX)&&(hojas||quieto||t-lg>2500)){
+ // suena sola si se puede; si no, da un momento por si tocan y se rompe en silencio
+ if(ya?(suena()||!ac||t-toco>700):t-lg>VE&&(suena()||!ac||quieto||pide&&t-pide>1200))return rompe();
+ if(!ya&&!pide&&t-lg>VE&&ac&&ac.state!='running')pide=t;else if(!ya&&!pide&&t-lg>VE+1500)pide=t-1200}setTimeout(espera,40)})();
 })();
