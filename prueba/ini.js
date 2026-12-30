@@ -25,12 +25,14 @@ function armar(){const r=I.getBoundingClientRect(),L=logo.getBoundingClientRect(
 // movimiento a saltos, como papel animado a mano (stop motion): cada pose se queda quieta un momento y en tres se traba
 // [hasta donde va rota, cuanto abre, cuanto se han ido las mitades, cuantos tiempos dura]
 const PO=[[.13,.03,0,1],[.29,.09,0,1],[.33,.10,0,2],[.50,.22,0,1],[.65,.36,0,1],[.68,.38,0,2.4],[.90,.62,0,1],[1.14,.86,.02,1],[1.25,1,.07,1],[1.25,1.02,.095,2.4],[1.25,1.05,.21,1],[1.25,1,.35,1],[1.25,1,.39,1.6],[1.25,1,.60,1],[1.25,1,.84,1],[1.25,1,1.12,1]],UN=.092,FIN=PO.reduce((a,p)=>a+p[3],0)*UN;
-function pose(s){if(s<0)return[-1,1000+Math.floor(s/.19)];let a=0;for(let i=0;i<PO.length;i++){a+=PO[i][3]*UN;if(s<a)return[i,i]}return[PO.length,0]}
+const IPS=15; // imagenes por segundo
+// devuelve [numero de pose, dibujo, valores]; entre pose y pose hay imagenes intermedias, y donde se traba no se mueve nada
+function pose(s){if(s<0)return[-1,1000+Math.floor(s/.14),[0,0,0]];const k=Math.floor(s*IPS+1e-6),v=k/IPS;let a=0;for(let i=0;i<PO.length;i++){const d=PO[i][3]*UN,q=d-UN;if(v<a+d-1e-6){const p=PO[i],w=PO[i+1]||[1.25,1,1.3];if(v<a+q)return[i,2000+i,p];const f=(v-a-q)/UN;return[i,k+1,[0,1,2].map(z=>p[z]+(w[z]-p[z])*f)]}a+=d}return[PO.length,0]}
 let ult=null;
-function cuadro(t){const s=(t-t1)/1000,[n,m]=pose(s);if(n>=PO.length)return fin();
- if(m!==ult){ult=m;pinta(n,m)}
+function cuadro(t){const s=(t-t1)/1000,[n,m,va]=pose(s);if(n>=PO.length)return fin();
+ if(m!==ult){ult=m;pinta(n,m,va)}
  if(!fija)requestAnimationFrame(cuadro)}
-function pinta(n,m){const al=k=>fino[(m*37+k*101+5)&4095]*2-1,q=D*(W/D<760?.62:1),paso=Math.max(3,Math.round(W/260)),[t0,U,L,ea,eb]=hojas,[xq,bo,le]=n<0?[0,0,0]:PO[n],xf=xq*W,boca=H*.10*bo,PU=n<0?0:Math.min(95*q,xf*.6);
+function pinta(n,m,va){const al=k=>(fino[(m*37+k*101+5)&4095]*2-1)*.85,q=D*(W/D<760?.62:1),paso=Math.max(3,Math.round(W/260)),[t0,U,L,ea,eb]=hojas,[xq,bo,le]=va,xf=xq*W,boca=H*.10*bo,PU=n<0?0:Math.min(95*q,xf*.6);
  g.clearRect(0,0,W,H);
  // la hoja entera tambien tiembla un poquito
  const ex=al(1)*4*q,ey=al(2)*3.2*q,es=al(3)*5*q;
