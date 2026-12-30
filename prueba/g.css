@@ -92,7 +92,7 @@ html{scroll-behavior:smooth;scrollbar-width:none}html::-webkit-scrollbar{display
 #b-ol .t{position:relative;z-index:0;display:inline-block;font:46px/1.12 'Permanent Marker',cursive}
 #b-ol button:hover .t::after,#b-ol button.suena .t::after{clip-path:inset(-20% -2% -20% 0)}#b-ol button:focus-visible{outline:3px solid #7d5e78;outline-offset:6px}
 @media (prefers-reduced-motion:reduce){.b-pieza,.b-pieza.fuera,.b-velo{transition:none}}
-.b-cinta{border:0;padding:0;background:url(img/baul/cerrar.webp) 0 0/100% 100%;cursor:pointer;filter:drop-shadow(0 3px 4px #0008);transition:opacity .25s,transform .15s;-webkit-tap-highlight-color:transparent}.b-cinta[hidden]{display:block;opacity:0;visibility:hidden}.b-cinta:hover{transform:translateY(-3px) rotate(-1deg)}.b-cinta::after{content:'';position:absolute;inset:-14px -20px}.b-cinta:focus-visible{outline:4px solid #c79cbe;outline-offset:4px}
+.b-cinta{border:0;padding:0;background:url(img/baul/cerrar.webp?7) 0 0/100% 100%;cursor:pointer;filter:drop-shadow(0 3px 4px #0008);transition:opacity .25s;-webkit-tap-highlight-color:transparent}.b-cinta[hidden]{display:block;opacity:0;visibility:hidden}.b-cinta::after{content:'';position:absolute;inset:-14px -20px}.b-cinta:focus-visible{outline:4px solid #c79cbe;outline-offset:4px}
 #b-ol .t{white-space:nowrap}
 .escena4 .letra>img{filter:drop-shadow(0 26px 22px #000a)}
 
