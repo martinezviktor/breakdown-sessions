@@ -48,15 +48,21 @@ async function niveles(){const g=E[i0]?.slug;nivel=null;if(!g)return;if(!(g in v
 function cargar(){if(cargado!=i0){cargado=i0;if(!SIM)audio.src=E[i0].src;if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:E[i0].t,artist:'Breakdown Sessions'})}}
 function sonar(si){st.on=si;document.body.classList.toggle('sonando',si);teclas[2].classList.toggle('on',si);teclas[2].setAttribute('aria-label',si?X('Pausa','Pause'):X('Reproducir','Play'));pie()}
 // Mientras el audio carga, otro toque no lo pausa: la gente vuelve a tocar porque todavia no oye nada. Lo mismo si acaba de arrancar sola.
-let pedido=0,sono=0,sola=0;function pedir(){pedido=performance.now();sono=0;const p=audio.play();pie();return p}
+// quiere = la persona quiere oir. Si el telefono corta el audio en los primeros segundos sin que nadie lo pida, se vuelve a prender; despues no, para no sonar por el parlante si se sueltan los audifonos.
+let quiere=false,rein=0,desde=0,pedido=0,sono=0,sola=0;function pedir(){quiere=true;pedido=performance.now();sono=0;const p=audio.play();pie();return p}
 const cargando=()=>st.on&&!sono&&!audio.paused;
 function play(){if(!E.length)return;if(SIM)return sonar(!st.on);cargar();const t=performance.now();
  if(audio.paused)return void pedir().catch(()=>{});
  if(cargando()){if(t-pedido>12000){audio.load();pedir().catch(()=>{})}return}
- if(sola&&t-sola<2500){sola=0;return}
- audio.pause()}
+ if(sola&&t-sola<5000){sola=0;return}
+ parar_()}
+function parar_(){quiere=false;rein=0;audio.pause()}
+function revive(){if(!quiere||audio.ended||document.hidden||rein>=3)return;rein++;setTimeout(()=>{if(quiere&&audio.paused&&!document.hidden){const s=rein;pedir().catch(()=>{quiere=false});rein=s}},350*rein)}
+audio.addEventListener('error',()=>{if(cebo()||!quiere||rein>=3)return;const T=desde;rein++;setTimeout(()=>{if(!quiere)return;audio.load();if(T>1)audio.addEventListener('loadedmetadata',()=>{audio.currentTime=T},{once:true});pedir().catch(()=>{quiere=false})},900*rein)});
+audio.addEventListener('timeupdate',()=>{if(!cebo()&&audio.currentTime>0){desde=audio.currentTime;if(rein&&sono&&performance.now()-sono>15000)rein=0}});
+if('mediaSession'in navigator)for(const[a,f]of[['play',()=>{if(audio.paused)pedir().catch(()=>{})}],['pause',()=>parar_()],['seekbackward',()=>saltar(-15)],['seekforward',()=>saltar(15)]])try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}
 audio.addEventListener('playing',()=>{if(cebo())return;sono=performance.now();if(sola)sola=sono;pie()});
-const cebo=()=>audio.src.startsWith('blob:');audio.onplay=()=>cebo()||sonar(true);audio.onpause=()=>cebo()||sonar(false);audio.onended=()=>{if(cebo())return;sonar(false);cambiar(-1)};
+const cebo=()=>audio.src.startsWith('blob:');audio.onplay=()=>cebo()||sonar(true);audio.onpause=()=>{if(cebo())return;const c=!sono||performance.now()-sono<9000;sonar(false);if(c)revive()};audio.onended=()=>{if(cebo())return;quiere=false;sonar(false);cambiar(-1)};
 // a los 10 segundos de abrir la pagina arranca sola la ultima sesion (pedido de Vic, 29 dic); no con el enlace de una sesion (?e=).
 // Si el navegador no deja sonar sin un toque, arranca con el primer toque despues de los 10 s.
 if(!SIM&&!q.has('e')){let fin=false,lista_=false;const NO='.tecla,a,.bt,#idioma,#menu,#l-oir,#perilla',ev=['pointerup','keydown'];
@@ -139,6 +145,8 @@ new IntersectionObserver((e,o)=>{if(e.some(v=>v.isIntersecting)){o.disconnect();
 if(MOV){document.querySelector('#escena3 img').src=DIR+'bata.webp?6';document.querySelector('.m-base').src=DIR+'pared/base.webp?8'}
 function ubicarPared(J){document.querySelectorAll('.m-amp,.m-cin,.m-cab').forEach(e=>{const n=e.dataset.n||{'YouTube':'youtube','Instagram':'instagram','Facebook':'facebook'}[e.getAttribute('aria-label')]||'correo',q=J[n],c=e.classList,P=(o,v)=>Object.assign(o.style,{left:v[0]+'px',top:v[1]+'px',width:v[2]+'px',...(v[3]?{height:v[3]+'px'}:{})});if(c.contains('m-cab')){e.src=`${DIR}pared/c_${n}.webp`;P(e,q.c)}else{P(e,q.a);if(c.contains('m-amp')){const i=e.querySelector('img');i.src=`${DIR}pared/on_${n}.webp?7`;P(i,q.i)}else e.querySelector('i').style.clipPath=`polygon(${q.p})`}})}
 {const T=[...document.querySelectorAll('.m-amp,.m-cin')],cab=[...document.querySelectorAll('.m-cab')],con=n=>n&&cab.forEach(c=>c.classList.toggle('on',c.dataset.n==n)),sel=a=>T.forEach(x=>x.classList.toggle('sel',x==a));
+// los colores se cargan y se dejan listos antes de llegar a la pared, para que prendan al primer toque
+{const L=()=>document.querySelectorAll('.m-amp img').forEach(i=>{i.loading='eager';i.decode().catch(()=>{})}),o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();L()}},{rootMargin:'2500px'});o.observe($('escena5'))}
 T.forEach(a=>{a.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'){sel(a);con(a.dataset.n)}});a.addEventListener('pointerleave',e=>e.pointerType=='mouse'&&sel(null));a.addEventListener('focus',()=>a.matches(':focus-visible')&&con(a.dataset.n));a.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse'){sel(a);con(a.dataset.n)}})})}
 document.querySelectorAll('a[href="#contacto"]').forEach(a=>a.onclick=e=>{e.preventDefault();const r=$('escena5').getBoundingClientRect(),z=r.width/(MOV?1000:2000);scrollTo({top:MOV?scrollY+r.top+330*z:Math.min(scrollY+r.top+60*z,scrollY+r.top+760*z-innerHeight/2),behavior:'smooth'})});
 document.querySelectorAll('a[href="#acerca"]').forEach(a=>a.onclick=e=>{e.preventDefault();const r=$('acerca').getBoundingClientRect(),z=r.width/(MOV?1000:2000);scrollTo({top:MOV?scrollY+r.top+270*z:scrollY+r.top+830*z-innerHeight/2,behavior:'smooth'})});

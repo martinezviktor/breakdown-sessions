@@ -8,7 +8,7 @@ const COR=[8,12,13,14,14,12,12,10,9,8,8,8,7,5,3,3,4,5,5,6,5,5,4,6,4,3,4,4,2,3,2,
 // sonido de la entrada: Harper dice el nombre y el papel suena con cada tiron. Si el navegador no deja sonar sin un toque, suena solo si tocan la hoja.
 const RO=1.42,AC=window.AudioContext||window.webkitAudioContext;let ac=null,vol=null,son=null,listo=false,pide=0;
 if(AC&&!quieto&&!/[?&]iniver/.test(Q))try{ac=new AC;vol=ac.createGain();vol.connect(ac.destination);son=Promise.all(['voz','papel'].map(n=>fetch('son/entrada-'+n+'.mp3?5').then(r=>r.arrayBuffer()).then(b=>new Promise((s,f)=>ac.decodeAudioData(b,s,f))))).then(b=>(listo=true,b));son.catch(()=>{ac=null})}catch(e){ac=null}
-const suena=()=>!!ac&&ac.state=='running'&&listo,abre=()=>{if(ac&&ac.state!='running')ac.resume().catch(()=>{})};abre();
+const suena=()=>!!ac&&ac.state=='running'&&listo,abre=()=>{try{if(ac&&navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(ac&&ac.state!='running')ac.resume().catch(()=>{})};abre();
 function sonido(){son.then(([v,p])=>{const h=ac.currentTime+.03;[[v,.74,0],[p,1,RO]].forEach(([b,g,t])=>{const s=ac.createBufferSource(),k=ac.createGain();s.buffer=b;k.gain.value=g;s.connect(k);k.connect(vol);s.start(h+t)})})}
 function calla(){if(ac&&vol)try{vol.gain.setTargetAtTime(0,ac.currentTime,.05)}catch(e){}}
 let ya=false,fija=false,cv,g,W,H,D,hojas,t1=0;
@@ -61,6 +61,6 @@ let lg=0;logo.decode().then(()=>{lg=performance.now();I.classList.add('ve');if(!
 if(/[?&]iniver/.test(Q)){fija=true;window.iniVer=v=>{if(!hojas)armar();fija=true;t1=1;ult=null;cuadro(1+v*1000);return FIN};return}
 (function espera(){const t=performance.now();if(t-T0>MAX&&!lg)return fin();if(lg&&(window.lista==1||t-T0>MAX)&&(hojas||quieto||t-lg>2500)){
  // suena sola si se puede; si no, da un momento por si tocan y se rompe en silencio
- if(ya?(suena()||!ac||t-toco>700):t-lg>VE&&(suena()||!ac||quieto||pide&&t-pide>1200))return rompe();
+ if(ya?(suena()||!ac||t-toco>(listo?900:2500)):t-lg>VE&&(suena()||!ac||quieto||pide&&t-pide>1200))return rompe();
  if(!ya&&!pide&&t-lg>VE&&ac&&ac.state!='running')pide=t;else if(!ya&&!pide&&t-lg>VE+1500)pide=t-1200}setTimeout(espera,40)})();
 })();
