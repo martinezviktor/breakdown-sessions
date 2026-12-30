@@ -149,3 +149,9 @@ body:not(.mov) .nav a{font-size:max(21px,.95vw)}
 @media (max-height:500px){body:not(.mov) .nav a{font-size:15px}body:not(.mov) .nav #nav-l{gap:16px;padding-top:4px}body:not(.mov) #idioma button{font-size:14px}}
 
 .bt{position:absolute;border:0;padding:0;border-radius:50%;background:var(--b,none) 0 0/2000px 1600px no-repeat;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.mov .bt{background-size:1000px 2560px}.bt:focus-visible{outline:5px solid #ede9e1;outline-offset:3px;z-index:3}
+
+.ini{position:fixed;inset:0;z-index:45;background:#130f11 url(img/ini-papel.webp);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;touch-action:none;animation:iniFuera .3s 9s forwards}
+.ini img{height:min(68%,46vw);width:auto;aspect-ratio:1600/1277;opacity:0;transition:opacity .22s;-webkit-user-drag:none}.ini.ve img{opacity:1}
+.ini canvas{position:absolute;inset:0;width:100%;height:100%}.ini.va{background:none}.ini.va img{visibility:hidden}.ini.apaga{opacity:0;transition:opacity .35s}
+@media (max-aspect-ratio:1/1){.ini img{width:80%;height:auto}}
+@keyframes iniFuera{to{opacity:0;visibility:hidden}}
