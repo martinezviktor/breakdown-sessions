@@ -1,7 +1,7 @@
 // Grabadora de Breakdown Sessions: las capas salen de la escena 3D (Cv.py) y aqui se mueven.
 const FEED='https://feeds.captivate.fm/breakdown-sessions/',$=i=>document.getElementById(i),q=new URLSearchParams(location.search),SIM=q.has('sim');
 // en telefono la grabadora es otra foto, vertical (CvT.py): cada grupo de piezas se corre y crece
-const QM='(max-width:760px),(orientation:portrait) and (max-width:1100px)',MOV=matchMedia(QM).matches,DIR=MOV?'img/tel/':'img/';document.body.classList.toggle('mov',MOV);$('base').src=DIR+'base.webp';
+const QM='(max-width:760px),(orientation:portrait) and (max-width:1100px)',MOV=matchMedia(QM).matches,DIR=MOV?'img/tel/':'img/';document.body.classList.toggle('mov',MOV);$('base').src=DIR+'base.webp?3';
 const pr=MOV?(x,y,z)=>{const s=2200/(36/32*(47-z));return[500+s*x,1100-s*(y+13.4),s]}:(x,y,z)=>{const s=2000/(36/32*(30-z));return[1000+s*x,600+186.667-s*(y+2.6),s]};
 const TF=MOV?{v0:[-9.85,-3.3,-5.35,-17.05,2.1],v1:[-6.05,-3.3,5.35,-17.05,2.1],t:[.14,-3.15,0,-23,2.5],p:[6.15,-3.15,-5.6,-30.55,2.15],l:[8.25,-3.15,0,-30.55,2.15]}:{},KR=MOV?1.5:1;
 const tf=(g,x,y,z)=>{const t=TF[g];return t?[t[2]+t[4]*(x-t[0]),t[3]+t[4]*(y-t[1]),.19*(1-t[4])+t[4]*z,t[4]]:[x,y,z,1]},cg=(e,g,x,y,z,w,h)=>{const[X,Y,Z,q]=tf(g,x,y,z);caja(e,X,Y,Z,w*q,h*q)};
@@ -15,7 +15,8 @@ const vus=[...document.querySelectorAll('.vu')];vus.forEach((v,m)=>{cg(v,'v'+m,+
 const teclas=[...document.querySelectorAll('.tecla')],BX=[-4.1,-5.2,9.2,-1.5];
 function recorte(e,x,y,w,h,g){cg(e,g,x,y,.2,w,h);const b=CP.abajo;e.style.setProperty('--bs',b[2]+'px '+b[3]+'px');const p=(b[0]-parseFloat(e.style.left))+'px '+(b[1]-parseFloat(e.style.top))+'px';e.style.setProperty('--bp',p);e.style.backgroundSize='0 0';if(e.id=='piloto'){e.style.backgroundSize=b[2]+'px '+b[3]+'px';e.style.backgroundPosition=p}}
 const per=$('perilla');cg(per,'p',6.15,-3.15,.6,2.1,2.1);
-const marcas=[['.m1',.66*1.15,.155*1.15+.2,.05*1.3,.2*1.15],['.m2',.53*1.15,.785*1.15+.2,.045*1.3,.11*1.15]].map(([s,r,z,w,h])=>{const e=document.querySelector(s),P=tf('p',6.15,-3.15,z),[a,b,g0]=pr(P[0],P[1],P[2]),g=g0*P[3];Object.assign(e.style,{left:a-w*g/2+'px',top:b-(r+h/2)*g+'px',width:w*g+'px',height:h*g+'px',transformOrigin:`50% ${(r+h/2)*g}px`});return e});
+// una sola linea, sobre la tapa; la perilla mira de frente
+const marcas=[(()=>{const e=document.querySelector('.m1'),z=.86*1.15+.2,r=.30*1.15,h=.30*1.15,w=.06*1.2,P=tf('p',6.15,-3.15,z);{const[H,Y]=MOV?[47,-13.4]:[30,-2.6],d=.94*(P[2]-tf('p',6.15,-3.15,.2)[2])/H;P[0]-=P[0]*d;P[1]+=(Y-P[1])*d}const[a,b,g0]=pr(P[0],P[1],P[2]),g=g0*P[3];Object.assign(e.style,{left:a-w*g/2+'px',top:b-(r+h)*g+'px',width:w*g+'px',height:h*g+'px',transformOrigin:`50% ${(r+h)*g}px`});return e})()];
 document.querySelectorAll('.carrete').forEach(e=>caja(e,Math.sign(e.dataset.x)*CX[1],CY,1.06*KR,7.1*KR,7.1*KR));
 const[LX0,LY1]=MOV?pr(-11.9,8.4,1.1):pr(-11.7,6.5,1.1),[LX1,LY0]=MOV?pr(11.9,-5.4,1.1):pr(11.7,-1.3,1.1);
 function medir(){const b=$('cuadro'),w=b.clientWidth,v=innerHeight;k=Math.min(w/1610,(v+36)/975);if(k*2000<w)k=w/2000;if(MOV)k=w/1000;const ty=MOV?0:Math.min(0,(v+36)/k/2-650);
@@ -150,7 +151,7 @@ function dibujar(){if(!IM.metal0)return;const g=cv.g;c.setTransform(1,0,0,1,0,0)
 let ult=0;function rueda(t){const dt=Math.min(.05,(t-ult)/1000||0);ult=t;paso(dt);dibujar();requestAnimationFrame(rueda)}
 // con mala senal cada archivo se vuelve a pedir antes de darse por vencido
 const otra=async(f,n=4)=>{for(let j=1;;j++)try{return await f()}catch(e){if(j>=n)throw e;await new Promise(r=>setTimeout(r,350*j*j))}},pide=u=>otra(async()=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r});
-const im=n=>otra(()=>new Promise((r,e)=>{const i=new Image;i.onload=()=>r(IM[n]=i);i.onerror=e;i.src=(n.startsWith('hub')?'img/':DIR)+n+'.webp'}));
+const im=n=>otra(()=>new Promise((r,e)=>{const i=new Image;i.onload=()=>r(IM[n]=i);i.onerror=e;i.src=(n.startsWith('hub')?'img/':DIR)+n+'.webp?3'}));
 addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG'||!i.src)return;const n=+(i.dataset.r||0)+1;if(n>3)return;i.dataset.r=n;setTimeout(()=>{const u=i.src;i.src='';i.src=u},400*n*n)},true);
 (async()=>{CP=await(await pide(DIR+'capas.json')).json();teclas.forEach((t,n)=>n==2?recorte(t,-3.1+n*1.62,MOV?-3.42:-3.6,1.6,MOV?2.4:2.8,'t'):recorte(t,-3.1+n*1.62,-3.15,1.6,1.84,'t'));recorte($('piloto'),8.25,-3.15,.86,.86,'l');ubicarPiso(await(await pide(DIR+'piso.json')).json());ubicarBaul(await(await pide(DIR+'baul/baul.json')).json());if(MOV)ubicarPared(await(await pide(DIR+'pared/pared.json')).json());medir();volumen(FIJO?10:7);idioma();
  await Promise.all(['metal0','metal1','pack0','pack1','hub0','hub1','abajo','suena'].map(im));
