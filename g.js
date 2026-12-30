@@ -42,23 +42,31 @@ function leer(xml){return[...xml.querySelectorAll('item')].map(n=>{const T=t=>n.
 const tr=I('episodeType')=='trailer',num=(full.match(/#\s*(\d+)/)||[])[1]||I('episode');return{t:full.replace(/^T\d+\s*·\s*Sesi[oó]n\s*#\d+\s*[·:\-–|]?\s*/i,'').replace(/^Session\s*#\d+\s*[·:\-–|]?\s*/i,'').replace(/^Breakdown Sessions\s*·\s*/i,'').trim()||full,desc:T('description'),temp:+(I('season')||1),num:tr?'':num,s:`Temporada ${I('season')||1} \u00a0·\u00a0 ${tr?'Tráiler':'Sesión '+num}`,f:new Date(T('pubDate')),d:seg(I('duration')),src:n.querySelector('enclosure')?.getAttribute('url'),slug:T('link').split('/').filter(Boolean).pop()}})}
 function ajustar(){const t=$('h-titulo'),H=$('hoja'),w=H.clientWidth-(MOV?110:76),h=H.clientHeight-(MOV?134:116);t.style.width=w+'px';let a=30,b=88;while(b-a>1){const m=(a+b)/2;t.style.fontSize=m+'px';(t.scrollHeight<=h+2&&t.scrollWidth<=w+1)?a=m:b=m}t.style.fontSize=a+'px'}
 function poner(){const e=E[i0];marcar();$('h-sesion').textContent=ses(e);{const [p,...r]=e.t.split(' - '),h=$('h-titulo');h.textContent=p;if(r.length){const s=document.createElement('span');s.className='h-sub';s.textContent=r.join(' - ');h.append(' ',s)}}ajustar();pie()}
-let pu='';function pie(){const e=E[i0];if(!e)return;const T=ahora();const x=T>0||st.on?`${hms(T)} / ${hms(dur())}`:`${e.f.toLocaleDateString(X('es-CO','en-US'),{day:'numeric',month:'long',year:'numeric'})} \u00a0·\u00a0 ${hms(e.d)}`;if(x!=pu)$('h-pie').textContent=pu=x}
+let pu='';function pie(){const e=E[i0];if(!e)return;const T=ahora();const x=cargando()?X('Cargando…','Loading…'):T>0||st.on?`${hms(T)} / ${hms(dur())}`:`${e.f.toLocaleDateString(X('es-CO','en-US'),{day:'numeric',month:'long',year:'numeric'})} \u00a0·\u00a0 ${hms(e.d)}`;if(x!=pu)$('h-pie').textContent=pu=x}
 const dur=()=>(cargado==i0&&isFinite(audio.duration)&&audio.duration)||E[i0]?.d||1,ahora=()=>SIM?st.sim:cargado==i0?audio.currentTime:0;
 async function niveles(){const g=E[i0]?.slug;nivel=null;if(!g)return;if(!(g in voz))voz[g]=await fetch(`voz/${g}.txt`).then(r=>r.ok&&!/html/.test(r.headers.get('content-type'))?r.text():'').catch(()=>'');if(E[i0]?.slug==g&&voz[g])nivel=Uint8Array.from(atob(voz[g].trim()),x=>x.charCodeAt(0))}
 function cargar(){if(cargado!=i0){cargado=i0;if(!SIM)audio.src=E[i0].src;if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:E[i0].t,artist:'Breakdown Sessions'})}}
 function sonar(si){st.on=si;document.body.classList.toggle('sonando',si);teclas[2].classList.toggle('on',si);teclas[2].setAttribute('aria-label',si?X('Pausa','Pause'):X('Reproducir','Play'));pie()}
-function play(){if(!E.length)return;if(SIM)return sonar(!st.on);cargar();audio.paused?audio.play().catch(()=>{}):audio.pause()}
+// Mientras el audio carga, otro toque no lo pausa: la gente vuelve a tocar porque todavia no oye nada. Lo mismo si acaba de arrancar sola.
+let pedido=0,sono=0,sola=0;function pedir(){pedido=performance.now();sono=0;const p=audio.play();pie();return p}
+const cargando=()=>st.on&&!sono&&!audio.paused;
+function play(){if(!E.length)return;if(SIM)return sonar(!st.on);cargar();const t=performance.now();
+ if(audio.paused)return void pedir().catch(()=>{});
+ if(cargando()){if(t-pedido>12000){audio.load();pedir().catch(()=>{})}return}
+ if(sola&&t-sola<2500){sola=0;return}
+ audio.pause()}
+audio.addEventListener('playing',()=>{if(cebo())return;sono=performance.now();if(sola)sola=sono;pie()});
 const cebo=()=>audio.src.startsWith('blob:');audio.onplay=()=>cebo()||sonar(true);audio.onpause=()=>cebo()||sonar(false);audio.onended=()=>{if(cebo())return;sonar(false);cambiar(-1)};
 // a los 10 segundos de abrir la pagina arranca sola la ultima sesion (pedido de Vic, 29 dic); no con el enlace de una sesion (?e=).
 // Si el navegador no deja sonar sin un toque, arranca con el primer toque despues de los 10 s.
 if(!SIM&&!q.has('e')){let fin=false,lista_=false;const NO='.tecla,a,.bt,#idioma,#menu,#l-oir,#perilla',ev=['pointerup','keydown'];
  const parar=()=>{fin=true;ev.forEach(x=>removeEventListener(x,toque,true))},suena=()=>{if(!cebo())parar()};audio.addEventListener('play',suena);teclas.forEach(b=>b.addEventListener('click',parar));
- const arrancar=()=>{if(fin||!E.length)return;st.f=0;volumen(st.vol);cargar();audio.play().then(()=>{parar();const a=performance.now(),s=()=>{st.f=Math.min(1,(performance.now()-a)/1800);volumen(st.vol);if(st.f<1)setTimeout(s,40)};s()}).catch(()=>{st.f=1;volumen(st.vol)})};
+ const arrancar=()=>{if(fin||!E.length)return;st.f=0;volumen(st.vol);cargar();sola=performance.now();pedir().then(()=>{parar();const a=performance.now(),s=()=>{st.f=Math.min(1,(performance.now()-a)/1800);volumen(st.vol);if(st.f<1)setTimeout(s,40)};s()}).catch(()=>{sola=0;st.f=1;volumen(st.vol)})};
  // un toque antes de tiempo deja listo el permiso con un instante de silencio (hace falta en iPhone)
  let puesto=false;const silencio=()=>{if(puesto||cargado>=0)return;puesto=true;const b=new Uint8Array(844),d=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');d.setUint32(4,836,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,800,true);b.fill(128,44);audio.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));audio.play().catch(()=>{puesto=false})};
  const toque=e=>{if(fin||e.target.closest?.(NO)||e.key=='Tab')return;lista_?arrancar():silencio()};ev.forEach(x=>addEventListener(x,toque,true));
  let g0=0;const hora=()=>{if(fin)return;if(document.hidden)return document.addEventListener('visibilitychange',hora,{once:true});const g=window.golpes||0;if(!E.length||g!=g0){g0=g;return setTimeout(hora,3000)}lista_=true;arrancar()};setTimeout(()=>{g0=window.golpes||0},5000);setTimeout(hora,Math.max(0,10000-performance.now()))}
-function cambiar(d){const j=i0+d;if(j<0||j>=E.length)return;const seguir=st.on;st.imp=-14;i0=j;st.sim=0;$('hoja').classList.add('cambia');setTimeout(poner,SIM?0:230);setTimeout(()=>$('hoja').classList.remove('cambia'),SIM?0:260);niveles();if(!SIM&&(seguir||cargado>=0)){cargar();if(seguir)audio.play().catch(()=>{})}}
+function cambiar(d){const j=i0+d;if(j<0||j>=E.length)return;const seguir=st.on;st.imp=-14;i0=j;st.sim=0;$('hoja').classList.add('cambia');setTimeout(poner,SIM?0:230);setTimeout(()=>$('hoja').classList.remove('cambia'),SIM?0:260);niveles();if(!SIM&&(seguir||cargado>=0)){cargar();if(seguir)pedir().catch(()=>{})}}
 function saltar(s){if(cargado!=i0&&!SIM)return;const T=Math.max(0,Math.min(dur()-1,ahora()+s));SIM?st.sim=T:audio.currentTime=T;st.imp=Math.sign(s)*11;pie()}
 const F=[()=>cambiar(1),()=>saltar(-15),play,()=>saltar(15),()=>cambiar(-1)];teclas.forEach((t,n)=>t.onclick=F[n]);
 // ---- piso: setlist y pedales
@@ -88,9 +96,9 @@ function temporada(n){cerrar();pedales.forEach(p=>p.setAttribute('aria-pressed',
 function elegir(j){if(j!=i0)cambiar(j-i0);if(!st.on)play();scrollTo({top:0,behavior:'smooth'})}
 // ---- baul de las secciones: 31 cuadros de la tapa, cuatro objetos que se levantan
 const SEC={ley:['Leyendas',/leyendas/i],bsi:['B-Sides',/b-?sides/i],top:['Top 5',/\btop\s*(5|10)\b/i],esp:['Especiales',/grunge|mujeres|navidad|especial|muerto el rock/i]},NT=30,TP=[],tcv=$('b-tapa'),tcx=tcv.getContext('2d'),objs=[...document.querySelectorAll('.b-obj')],lis=$('b-lista'),quieto=matchMedia('(prefers-reduced-motion:reduce)');let tapa=0,tmeta=0,tRaf=0,tT=0,fueraO=null,PZ={};
-const cargarTapa=()=>{if(!TP.length)for(let n=0;n<=NT;n++){const i=new Image;i.decoding='async';i.src=`${DIR}baul/t${String(n).padStart(2,'0')}.webp?6`;TP.push(i)}return Promise.all(TP.map(i=>i.decode().catch(()=>{})))};
+const cargarTapa=()=>{if(!TP.length)for(let n=0;n<=NT;n++){const i=new Image;i.decoding='async';i.src=`${DIR}baul/t${String(n).padStart(2,'0')}.webp?8`;TP.push(i)}return Promise.all(TP.map(i=>i.decode().catch(()=>{})))};
 new IntersectionObserver((x,o)=>{if(x.some(e=>e.isIntersecting)){cargarTapa();o.disconnect()}},{rootMargin:'900px'}).observe($('secciones'));
-$('b-abierto').src=DIR+'baul/abierto.webp?6';$('b-cerrado').src=DIR+'baul/cerrado.webp?6';$('b-cinta').style.backgroundImage=`url(${DIR}baul/cerrar.webp?7)`;lis.querySelector('img').src=DIR+'hoja.webp?6';if(MOV){tcv.width=640;tcv.height=1305}
+$('b-abierto').src=DIR+'baul/abierto.webp?6';$('b-cerrado').src=DIR+'baul/cerrado.webp?8';$('b-cinta').style.backgroundImage=`url(${DIR}baul/cerrar.webp?7)`;lis.querySelector('img').src=DIR+'hoja.webp?6';if(MOV){tcv.width=640;tcv.height=1305}
 function pintarTapa(){const q=tapa<=0||tapa>=NT;tcv.style.visibility=q?'hidden':'visible';$('b-cerrado').style.visibility=tapa<=0?'visible':'hidden';if(!q){const A=TP[Math.round(tapa)];if(A?.naturalWidth)tcx.drawImage(A,0,0,tcv.width,tcv.height)}}
 function estadoBaul(){const ab=tmeta==NT,ya=ab&&tapa==NT;$('b-abrir').hidden=ab;$('b-cerrar').hidden=$('b-cinta').hidden=!ya;objs.forEach(b=>b.hidden=!ya)}
 function pasoTapa(dt){const d=tmeta-tapa,v=NT/1.15*dt;tapa=Math.abs(d)<=v?tmeta:tapa+Math.sign(d)*v;pintarTapa();if(tapa==tmeta)estadoBaul();return tapa!=tmeta}
@@ -128,7 +136,7 @@ const alto=['bombo','piso','red','tom1','tom2','hh','ride','c1','c2'],bs=alto.ma
 new IntersectionObserver((e,o)=>{if(e.some(v=>v.isIntersecting)){o.disconnect();caja.style.setProperty('--b',`url(${new URL(DIR+'bata.webp?6',document.baseURI)})`);Object.keys(N).forEach(traer)}},{rootMargin:'600px'}).observe(caja.parentNode);
 new IntersectionObserver((e,o)=>{if(e.some(v=>v.isIntersecting)){o.disconnect();if(!quieto)['hh','c1','c2','ride'].forEach((n,i)=>setTimeout(()=>mover(bs.find(b=>b.dataset.p==n),n,.7),350+i*130))}},{threshold:.9}).observe(bs[2])}
 // ---- pared: el cable va a la cabina que se toca; en el telefono queda prendida la escogida
-if(MOV){document.querySelector('#escena3 img').src=DIR+'bata.webp?6';document.querySelector('.m-base').src=DIR+'pared/base.webp?7'}
+if(MOV){document.querySelector('#escena3 img').src=DIR+'bata.webp?6';document.querySelector('.m-base').src=DIR+'pared/base.webp?8'}
 function ubicarPared(J){document.querySelectorAll('.m-amp,.m-cin,.m-cab').forEach(e=>{const n=e.dataset.n||{'YouTube':'youtube','Instagram':'instagram','Facebook':'facebook'}[e.getAttribute('aria-label')]||'correo',q=J[n],c=e.classList,P=(o,v)=>Object.assign(o.style,{left:v[0]+'px',top:v[1]+'px',width:v[2]+'px',...(v[3]?{height:v[3]+'px'}:{})});if(c.contains('m-cab')){e.src=`${DIR}pared/c_${n}.webp`;P(e,q.c)}else{P(e,q.a);if(c.contains('m-amp')){const i=e.querySelector('img');i.src=`${DIR}pared/on_${n}.webp?7`;P(i,q.i)}else e.querySelector('i').style.clipPath=`polygon(${q.p})`}})}
 {const T=[...document.querySelectorAll('.m-amp,.m-cin')],cab=[...document.querySelectorAll('.m-cab')],con=n=>n&&cab.forEach(c=>c.classList.toggle('on',c.dataset.n==n)),sel=a=>T.forEach(x=>x.classList.toggle('sel',x==a));
 T.forEach(a=>{a.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'){sel(a);con(a.dataset.n)}});a.addEventListener('pointerleave',e=>e.pointerType=='mouse'&&sel(null));a.addEventListener('focus',()=>a.matches(':focus-visible')&&con(a.dataset.n));a.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse'){sel(a);con(a.dataset.n)}})})}
