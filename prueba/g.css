@@ -139,7 +139,11 @@ html{scroll-behavior:smooth;scrollbar-width:none}html::-webkit-scrollbar{display
 .mov .escena5,.mov .m-base{width:1000px;height:2078px}.mov .m-cor,.mov .m-ley{left:0;right:0;width:auto;text-align:center;color:#ede9e1d9}.mov .m-cor{bottom:104px;font-size:38px}.mov .m-ley{bottom:48px;font-size:31px}
 .mov .m-cin::after{content:"";position:absolute;inset:-20px -14px}
 
-#idioma{border:0;background:none;color:#c79cbe;font:italic 21px/1.2 'EB Garamond',serif;padding:0;pointer-events:auto;cursor:pointer}#idioma:hover{color:#ede9e1}
-.mov #idioma{font-size:32px;line-height:1.1;padding:20px 0 6px;text-align:left}
-body:not(.mov) .nav a,body:not(.mov) #idioma{font-size:max(21px,.95vw)}
-@media (max-height:500px){body:not(.mov) .nav a,body:not(.mov) #idioma{font-size:15px}body:not(.mov) .nav div{gap:16px;padding-top:0}}
+/* idioma: los dos a la vista, el activo en hueso */
+.nav #idioma{display:flex;gap:0;padding:0;margin:calc(22px*var(--k,.9) - 6px) 0 0 34px;border:2px solid #ede9e1;pointer-events:auto;flex:none}
+#idioma button{border:0;background:#0b0809b3;color:#ede9e1;font:500 max(19px,.86vw)/1 'EB Garamond',serif;letter-spacing:.04em;padding:.42em .62em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#idioma button[aria-pressed=true]{background:#ede9e1;color:#120c10}#idioma button:not([aria-pressed=true]):hover{background:#7a2f68}#idioma button:focus-visible{outline:3px solid #c79cbe;outline-offset:3px}
+body:not(.mov) #nav-l{margin-left:auto}
+.mov .nav #idioma{order:1;margin:0 10px 0 auto;position:relative;z-index:2}.mov #menu{order:2}.mov #idioma button{font-size:18px;min-width:44px;min-height:40px;padding:0 10px}
+body:not(.mov) .nav a{font-size:max(21px,.95vw)}
+@media (max-height:500px){body:not(.mov) .nav a{font-size:15px}body:not(.mov) .nav #nav-l{gap:16px;padding-top:4px}body:not(.mov) .nav #idioma{margin:0 0 0 16px}body:not(.mov) #idioma button{font-size:14px}}
