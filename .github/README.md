@@ -5,6 +5,6 @@ Sitio de [breakdownsessions.com](https://breakdownsessions.com). Es estático (H
 Los episodios se leen en el navegador desde el feed de Captivate
 (`https://feeds.captivate.fm/breakdown-sessions/`), así que al publicar uno nuevo aparece solo.
 
-- `index.html`, `styles.css`, `app.js`: el sitio.
+- `index.html`, `g.css`, `g.js`, `ini.js` (entrada), `img/`, `son/` y `voz/`: el sitio (desde el 29 dic 2026).
 - `404.html`: lleva los enlaces viejos `/episode/<slug>` al episodio en la portada.
-- `assets/`: logo, icono y la animación de la calavera del reproductor.
+- `assets/`: portada para compartir, logo e iconos.

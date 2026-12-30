@@ -1,7 +1,4 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
+<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.captivate.fm; media-src 'self' blob: https://*.captivate.fm; connect-src 'self' https://*.captivate.fm; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if (window.top !== window.self) window.top.location = window.self.location;</script>
@@ -13,6 +10,7 @@ if (location.protocol === 'http:' && /(^|\.)breakdownsessions\.com$/.test(locati
 <title>Breakdown Sessions | Podcast de rock y metal en español</title>
 <meta name="description" content="A todo volumen. Las historias detrás de las bandas, los álbumes y las canciones. Sesión nueva cada martes.">
 <meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://breakdownsessions.com/">
 <meta property="og:title" content="Breakdown Sessions">
 <meta property="og:description" content="A todo volumen. Las historias detrás de las bandas, los álbumes y las canciones. Sesión nueva cada martes.">
 <meta property="og:image" content="https://breakdownsessions.com/assets/portada.jpg">
@@ -24,116 +22,59 @@ if (location.protocol === 'http:' && /(^|\.)breakdownsessions\.com$/.test(locati
 <link rel="apple-touch-icon" href="assets/icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Poppins:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1226a">
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="tinta" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></defs></svg>
-
-<div class="page" id="page">
-<nav class="nav" aria-label="Main">
-  <a class="nav-logo" href="#"><img src="assets/logo.jpg" alt="Breakdown Sessions" width="220" height="220"></a>
-  <div class="nav-links">
-    <a href="#episodios" data-i18n="navEpisodes">Episodes</a>
-    <a href="#acerca" data-i18n="navAbout">About</a>
-    <a href="#contacto" data-i18n="contact">Contact</a>
-  </div>
-</nav>
-
-<header class="hero" id="latest">
-  <h1 class="sr">Breakdown Sessions</h1>
-  <div class="hero-pf"><p class="hero-pf-t" data-i18n="listenOn">Listen on</p><ul><li><a href="https://podcasts.apple.com/us/podcast/breakdown-sessions/id1877562839" target="_blank" rel="noopener"><img src="assets/pf/applepodcasts.svg" alt="" width="18" height="18">Apple Podcasts</a></li><li><a href="https://open.spotify.com/show/2AbgpWdjDISZuOXRhizpqy" target="_blank" rel="noopener"><img src="assets/pf/spotify.svg" alt="" width="18" height="18">Spotify</a></li><li><a href="https://music.amazon.com/podcasts/09eb91dd-6e34-4ccf-b4ac-9c2adba1c713/breakdown-sessions" target="_blank" rel="noopener"><img src="assets/pf/amazonmusic.svg" alt="" width="18" height="18">Amazon Music</a></li><li><a href="https://www.ivoox.com/podcast-breakdown-sessions_sq_f13115703_1.html" target="_blank" rel="noopener"><img src="assets/pf/ivoox.svg" alt="" width="18" height="18">iVoox</a></li><li><a href="https://pocketcasts.com/podcast/breakdown-sessions/02913cf0-ecfb-013e-f848-022038d1b2e1" target="_blank" rel="noopener"><img src="assets/pf/pocketcasts.svg" alt="" width="18" height="18">Pocket Casts</a></li><li><a href="https://www.pandora.com/podcast/breakdown-sessions/PC:1001115166" target="_blank" rel="noopener"><img src="assets/pf/pandora.svg" alt="" width="18" height="18">Pandora</a></li><li><a href="https://www.iheart.com/podcast/269-breakdown-sessions-323149223/" target="_blank" rel="noopener"><img src="assets/pf/iheartradio.svg" alt="" width="18" height="18">iHeart</a></li><li><a href="https://castbox.fm/channel/7121308" target="_blank" rel="noopener"><img src="assets/pf/castbox.svg" alt="" width="18" height="18">Castbox</a></li><li><a href="https://castro.fm/podcast/5fc749bb-46b0-4373-b8f2-20c9e5dbcaa5" target="_blank" rel="noopener"><img src="assets/pf/castro.svg" alt="" width="18" height="18">Castro</a></li></ul></div>
-  <p class="hero-meta" id="latest-num"></p>
-  <h2 class="hero-title" id="latest-title"></h2>
-  <div class="onda" id="onda" role="slider" tabindex="0" aria-label="Position" data-i18n-label="position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-    <canvas id="onda-cv"></canvas>
-    <span class="cabezal" id="cabezal"></span>
-  </div>
-  <div class="hero-ctrl">
-    <div class="hero-art" id="hero-art"></div>
-    <div class="amp-r"><span class="hero-time" id="latest-meta"></span><span class="amp-name"><img src="assets/logo-bs-panel.png" alt="Breakdown Sessions" width="360" height="322"></span></div>
-  </div>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet"><link rel="stylesheet" href="g.css?v=1229s"></head><body>
+<div class="ini" id="ini" aria-hidden="true"><img src="img/ini-logo.webp" alt="" fetchpriority="high"></div>
+<header class="cuadro" id="cuadro">
+ <h1 class="sr">Breakdown Sessions</h1>
+ <div class="escena" id="escena">
+  <img class="base" id="base" alt="" draggable="false">
+  <div class="hoja" id="hoja" aria-live="polite"><p class="h-sesion" id="h-sesion"></p><h2 class="h-titulo" id="h-titulo"></h2><p class="h-pie" id="h-pie" data-en="Loading…">Cargando…</p></div>
+  <canvas id="cinta"></canvas>
+  <div class="vu" data-x="-9.85"><i></i></div><div class="vu" data-x="-6.05"><i></i></div>
+  <div class="carrete" data-x="-7.7" role="slider" tabindex="0" aria-label="Posición de la sesión" data-len="Session position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div><div class="carrete" data-x="7.7" aria-hidden="true"></div>
+  <div class="piloto" id="piloto"></div>
+  <button class="tecla" data-k="0" aria-label="Sesión anterior" data-len="Previous session"></button><button class="tecla" data-k="1" aria-label="Atrás 15 segundos" data-len="Back 15 seconds"></button><button class="tecla play" data-k="2" aria-label="Reproducir"></button><button class="tecla" data-k="3" aria-label="Adelante 15 segundos" data-len="Forward 15 seconds"></button><button class="tecla" data-k="4" aria-label="Sesión siguiente" data-len="Next session"></button>
+  <div class="perilla" id="perilla" role="slider" tabindex="0" aria-label="Volumen" data-len="Volume" aria-valuemin="0" aria-valuemax="10"></div><i class="marca m1"></i>
+ </div>
+ <nav class="nav"><a href="#"><img src="img/logo.webp" alt="Breakdown Sessions" width="520" height="415"></a><button id="menu" aria-expanded="false" aria-controls="nav-l">Menú</button><div id="nav-l"><a href="#episodios" data-en="Episodes">Episodios</a><a href="#secciones" data-en="Sections">Secciones</a><a href="#acerca" data-en="About">Acerca</a><a href="#contacto" data-en="Contact">Contacto</a><div id="idioma" role="group" aria-label="Idioma" data-len="Language"><button lang="es" aria-label="Español" aria-pressed="true">ES</button><button lang="en" aria-label="English" aria-pressed="false">EN</button></div></div></nav>
 </header>
-
-<main>
-  <section id="episodios" aria-labelledby="t-episodios">
-    <h2 class="sec-title" id="t-episodios" data-i18n="navEpisodes">Episodes</h2>
-    <ol class="episodes" id="episodes"></ol>
-    <p class="status" id="status" data-i18n="loading">Loading episodes…</p>
-  </section>
-
-  <section id="secciones" aria-labelledby="t-secciones" hidden>
-    <h2 class="sec-title" id="t-secciones" data-i18n="sections">Sections</h2>
-    <div class="cats" id="cats"></div>
-    <ol class="episodes cat-list" id="cat-list" aria-live="polite"></ol>
-  </section>
-
-  <section id="acerca" aria-labelledby="t-acerca">
-    <h2 class="sec-title" id="t-acerca" data-i18n="navAbout">About</h2>
-    <div class="prose">
-      <p class="lema" lang="es">A todo volumen</p>
-      <p data-i18n="about1">Breakdown Sessions is a rock and metal podcast in Spanish, made in New York.</p>
-      <p data-i18n="about2">We tell the stories behind the bands, the albums, and the songs: how they came to be, what happened in the studio, and why people still listen. We talk about the classics, the new bands breaking through, and the ones hardly anyone mentions.</p>
-      <p data-i18n="about3">There's a new session every Tuesday on all platforms.</p>
-      <p class="byline" data-i18n="byline">Hosted by Victor Martinez</p>
-    </div>
-  </section>
-
-  <section id="escuchar" class="solo-movil" aria-labelledby="t-escuchar">
-    <h2 class="sec-title" id="t-escuchar" data-sin-raya data-i18n="listenOn">Listen on</h2>
-    <ul class="platforms">
-      <li><a href="https://podcasts.apple.com/us/podcast/breakdown-sessions/id1877562839" target="_blank" rel="noopener"><span class="pf"><img src="assets/pf/applepodcasts.svg" alt="" width="20" height="20" loading="lazy">Apple Podcasts</span></a></li>
-      <li><a href="https://open.spotify.com/show/2AbgpWdjDISZuOXRhizpqy" target="_blank" rel="noopener"><span class="pf"><img src="assets/pf/spotify.svg" alt="" width="20" height="20" loading="lazy">Spotify</span></a></li>
-      <li><a href="https://music.amazon.com/podcasts/09eb91dd-6e34-4ccf-b4ac-9c2adba1c713/breakdown-sessions" target="_blank" rel="noopener"><span class="pf"><img src="assets/pf/amazonmusic.svg" alt="" width="20" height="20" loading="lazy">Amazon Music</span></a></li>
-      <li><a href="https://www.ivoox.com/podcast-breakdown-sessions_sq_f13115703_1.html" target="_blank" rel="noopener"><span class="pf"><img src="assets/pf/ivoox.svg" alt="" width="20" height="20" loading="lazy">iVoox</span></a></li>
-      <li><a href="https://pocketcasts.com/podcast/breakdown-sessions/02913cf0-ecfb-013e-f848-022038d1b2e1" target="_blank" rel="noopener"><span class="pf"><img src="assets/pf/pocketcasts.svg" alt="" width="20" height="20" loading="lazy">Pocket Casts</span></a></li>
-      <li><a href="https://www.pandora.com/podcast/breakdown-sessions/PC:1001115166" target="_blank" rel="noopener"><span class="pf"><img src="assets/pf/pandora.svg" alt="" width="20" height="20" loading="lazy">Pandora</span></a></li>
-      <li><a href="https://www.iheart.com/podcast/269-breakdown-sessions-323149223/" target="_blank" rel="noopener"><span class="pf"><img src="assets/pf/iheartradio.svg" alt="" width="20" height="20" loading="lazy">iHeart</span></a></li>
-      <li><a href="https://castbox.fm/channel/7121308" target="_blank" rel="noopener"><span class="pf"><img src="assets/pf/castbox.svg" alt="" width="20" height="20" loading="lazy">Castbox</span></a></li>
-      <li><a href="https://castro.fm/podcast/5fc749bb-46b0-4373-b8f2-20c9e5dbcaa5" target="_blank" rel="noopener"><span class="pf"><img src="assets/pf/castro.svg" alt="" width="20" height="20" loading="lazy">Castro</span></a></li>
-    </ul>
-  </section>
-  <section id="contacto" aria-labelledby="t-contacto">
-    <h2 class="sec-title" id="t-contacto" data-sin-raya data-i18n="contact">Contact</h2>
-    <ul class="platforms contact">
-      <li><a href="https://www.instagram.com/breakdown.sessions" target="_blank" rel="noopener"><span class="pf"><img src="assets/pf/instagram.svg" alt="" width="20" height="20" loading="lazy">Instagram</span><span class="pf-d">@breakdown.sessions</span></a></li>
-      <li><a href="https://www.youtube.com/@BreakdownSessionsTV" target="_blank" rel="noopener"><span class="pf"><img src="assets/pf/youtube.svg" alt="" width="20" height="20" loading="lazy">YouTube</span><span class="pf-d">@BreakdownSessionsTV</span></a></li>
-      <li><a href="https://feeds.captivate.fm/breakdown-sessions/" target="_blank" rel="noopener"><span class="pf"><img src="assets/pf/rss.svg" alt="" width="20" height="20" loading="lazy">RSS</span><span class="pf-d">feeds.captivate.fm/breakdown-sessions</span></a></li>
-    </ul>
-  </section>
-</main>
-
-<footer class="footer">
-  <div class="lang" role="group" aria-label="Language / Idioma">
-    <button type="button" data-lang="es" lang="es">Español</button>
-    <span aria-hidden="true">·</span>
-    <button type="button" data-lang="en" lang="en">English</button>
-  </div>
-  <div>© <span id="year">2026</span> Breakdown Sessions™</div>
-  <div class="legal" data-i18n="legal">Breakdown Sessions™ is a trademark of Hollow House Studios LLC.</div>
-</footer>
-</div>
-
-<div class="player" id="player" hidden>
-  <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Position" data-i18n-label="position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div>
-  <div class="player-row">
-    <span class="player-title" id="player-title"></span>
-    <div class="controls">
-      <button class="skip" id="back15" type="button" aria-label="Back 15 seconds" data-i18n-label="back15"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path class="arc" d="M12 6a6.75 6.75 0 1 1-6.75 6.75"/><path class="tip" d="M12.4 2.2 7.4 6l5 3.8z"/></g><text x="12" y="15.4">15</text></svg></button>
-      <button class="skull" id="toggle" type="button" aria-label="Play"><canvas class="skull-eyes" id="skull-eyes" width="240" height="362"></canvas><span class="skull-clip"><canvas id="skull-flame" width="240" height="362"></canvas><video src="assets/calavera.mp4" muted loop playsinline preload="auto"></video></span><svg class="skull-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></button>
-      <button class="skip" id="fwd15" type="button" aria-label="Forward 15 seconds" data-i18n-label="fwd15"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(24 0) scale(-1 1)"><path class="arc" d="M12 6a6.75 6.75 0 1 1-6.75 6.75"/><path class="tip" d="M12.4 2.2 7.4 6l5 3.8z"/></g><text x="12" y="15.4">15</text></svg></button>
-    </div>
-    <span class="player-time" id="player-time">0:00</span>
-    <button class="fold" id="fold" type="button" aria-label="Hide player" data-i18n-label="fold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
-  </div>
-  <div class="mini">
-    <button class="mini-play" id="mini-play" type="button" aria-label="Play"></button>
-    <button class="mini-open" id="mini-open" type="button" aria-label="Show player" data-i18n-label="unfold"><span id="mini-title"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
-  </div>
-  <audio id="audio" preload="none"></audio>
-</div>
-
-<script src="intro.js?v=1226a"></script>
-<script src="app.js?v=1226a"></script>
-</body>
-</html>
+<div class="rasgado" aria-hidden="true"></div>
+<section class="piso" id="episodios" aria-label="Episodios" data-len="Episodes">
+ <div class="escena2" id="escena2">
+  <img class="base2" alt="" draggable="false">
+  <div class="setlist" id="setlist"><h2 id="s-tit"></h2><ol id="s-lista"></ol></div>
+  <button class="pedal" data-t="2" aria-pressed="false" aria-label="Ver la Temporada 2" data-len="See Season 2"></button><button class="pedal" data-t="1" aria-pressed="false" aria-label="Ver la Temporada 1" data-len="See Season 1"></button>
+  <article class="letra" id="letra" tabindex="-1" role="dialog" aria-labelledby="l-tit" hidden><img alt="" draggable="false"><div class="l-hoja" id="l-hoja"><p class="l-dato" id="l-dato"></p><h3 id="l-tit"></h3><div class="l-txt" id="l-txt"></div><div class="l-pie"><button id="l-oir">Escuchar</button><button id="l-volver" data-en="Back to the list">Volver a la lista</button></div></div></article>
+ </div>
+</section>
+<div class="rasgado r2" aria-hidden="true"></div>
+<section class="baul" id="secciones" aria-label="Secciones" data-len="Sections">
+ <div class="escena4" id="escena4">
+  <img class="b-foto" id="b-abierto" alt="" draggable="false">
+  <img class="b-foto" id="b-cerrado" alt="" draggable="false">
+  <canvas class="b-foto" id="b-tapa" width="1280" height="1126"></canvas>
+  <button class="b-abrir" id="b-abrir" aria-label="Abrir el baúl de las secciones" data-len="Open the sections case"></button>
+  <button class="b-cerrar" id="b-cerrar" aria-label="Cerrar el baúl" data-len="Close the case" hidden></button>
+  <button class="b-cinta" id="b-cinta" aria-label="Cerrar el baúl" data-len="Close the case" hidden></button>
+  <button class="b-obj" data-s="ley" data-o="pase" aria-label="Leyendas" data-len="Legends" hidden></button><button class="b-obj" data-s="bsi" data-o="casete" aria-label="B-Sides" hidden></button><button class="b-obj" data-s="top" data-o="puas" aria-label="Top 5" hidden></button><button class="b-obj" data-s="esp" data-o="boleta" aria-label="Especiales" data-len="Specials" hidden></button>
+  <div class="b-velo" id="b-velo"></div>
+  <article class="letra" id="b-lista" tabindex="-1" role="dialog" aria-labelledby="b-tit" hidden><img alt="" draggable="false"><div class="l-hoja"><p class="l-dato" id="b-dato"></p><h3 id="b-tit"></h3><ol id="b-ol"></ol><div class="l-pie"><button id="b-volver" data-en="Back to the case">Volver al baúl</button></div></div></article>
+ </div>
+</section>
+<div class="rasgado r3" aria-hidden="true"></div>
+<section class="acerca" id="acerca" aria-labelledby="a-tit">
+ <div class="escena3" id="escena3">
+  <img src="img/bata.webp?6" alt="Batería vista desde arriba, con el logo de Breakdown Sessions en el redoblante" width="2000" height="1600" draggable="false" loading="lazy">
+  <div class="a-txt"><h2 id="a-tit">A todo volumen</h2><p data-en="Breakdown Sessions is a rock and metal podcast in Spanish, made in New York.">Breakdown Sessions es un podcast de rock y metal en español, hecho en Nueva York.</p><p data-en="We tell the stories behind the bands, the albums, and the songs: how they came to be, what happened in the studio, and why people still listen. We talk about the classics, the new bands breaking through, and the ones hardly anyone mentions.">Contamos las historias detrás de las bandas, los álbumes y las canciones: cómo nacieron, qué pasó en el estudio y por qué se siguen escuchando. Hablamos de los clásicos, de las bandas nuevas que la están rompiendo y de las que casi nadie menciona.</p><p data-en="There's a new session every Tuesday on all platforms.">Cada martes hay una sesión nueva en todas las plataformas.</p><p class="firma" data-en="Hosted by Victor Martinez">Conduce Victor Martinez</p></div>
+ </div>
+</section>
+<div class="rasgado r4" aria-hidden="true"></div>
+<section class="pared" id="contacto" aria-labelledby="m-tit">
+ <div class="escena5" id="escena5"><img class="m-base" src="img/pared/base_neon.webp?7" alt="" width="2000" height="1520" draggable="false" loading="lazy">
+  <h2 id="m-tit" class="sr" data-en="Listen to us">Escúchanos</h2>
+  <a class="m-amp" data-n="apple" href="https://podcasts.apple.com/us/podcast/breakdown-sessions/id1877562839" target="_blank" rel="noopener" aria-label="Escuchar en Apple Podcasts" data-len="Listen on Apple Podcasts" style="left:458px;top:259px;width:366px;height:366px"><img src="img/pared/on_apple.webp?7" alt="" loading="lazy" draggable="false" style="left:-16.3px;top:-16.5px;width:397.6px"></a><a class="m-amp" data-n="spotify" href="https://open.spotify.com/show/2AbgpWdjDISZuOXRhizpqy" target="_blank" rel="noopener" aria-label="Escuchar en Spotify" data-len="Listen on Spotify" style="left:819px;top:264px;width:361px;height:361px"><img src="img/pared/on_spotify.webp?7" alt="" loading="lazy" draggable="false" style="left:-16.6px;top:-16.1px;width:393.6px"></a><a class="m-amp" data-n="amazon" href="https://music.amazon.com/podcasts/09eb91dd-6e34-4ccf-b4ac-9c2adba1c713/breakdown-sessions" target="_blank" rel="noopener" aria-label="Escuchar en Amazon Music" data-len="Listen on Amazon Music" style="left:1177px;top:258px;width:366px;height:368px"><img src="img/pared/on_amazon.webp?7" alt="" loading="lazy" draggable="false" style="left:-16.2px;top:-16.1px;width:397.6px"></a><a class="m-amp" data-n="ivoox" href="https://www.ivoox.com/podcast-breakdown-sessions_sq_f13115703_1.html" target="_blank" rel="noopener" aria-label="Escuchar en iVoox" data-len="Listen on iVoox" style="left:456px;top:623px;width:365px;height:364px"><img src="img/pared/on_ivoox.webp?7" alt="" loading="lazy" draggable="false" style="left:-16.4px;top:-16.3px;width:397.6px"></a><a class="m-amp" data-n="pocket" href="https://pocketcasts.com/podcast/breakdown-sessions/02913cf0-ecfb-013e-f848-022038d1b2e1" target="_blank" rel="noopener" aria-label="Escuchar en Pocket Casts" data-len="Listen on Pocket Casts" style="left:820px;top:625px;width:361px;height:361px"><img src="img/pared/on_pocket.webp?7" alt="" loading="lazy" draggable="false" style="left:-16.1px;top:-16.6px;width:392.8px"></a><a class="m-amp" data-n="iheart" href="https://www.iheart.com/podcast/269-breakdown-sessions-323149223/" target="_blank" rel="noopener" aria-label="Escuchar en iHeart" data-len="Listen on iHeart" style="left:1178px;top:622px;width:366px;height:365px"><img src="img/pared/on_iheart.webp?7" alt="" loading="lazy" draggable="false" style="left:-16.1px;top:-16.7px;width:398.4px"></a><a class="m-amp" data-n="pandora" href="https://www.pandora.com/podcast/breakdown-sessions/PC:1001115166" target="_blank" rel="noopener" aria-label="Escuchar en Pandora" data-len="Listen on Pandora" style="left:458px;top:985px;width:364px;height:368px"><img src="img/pared/on_pandora.webp?7" alt="" loading="lazy" draggable="false" style="left:-16.4px;top:-16.1px;width:396.0px"></a><a class="m-amp" data-n="castbox" href="https://castbox.fm/channel/7121308" target="_blank" rel="noopener" aria-label="Escuchar en Castbox" data-len="Listen on Castbox" style="left:820px;top:985px;width:361px;height:360px"><img src="img/pared/on_castbox.webp?7" alt="" loading="lazy" draggable="false" style="left:-16.4px;top:-16.7px;width:392.8px"></a><a class="m-amp" data-n="castro" href="https://castro.fm/podcast/5fc749bb-46b0-4373-b8f2-20c9e5dbcaa5" target="_blank" rel="noopener" aria-label="Escuchar en Castro" data-len="Listen on Castro" style="left:1177px;top:985px;width:364px;height:368px"><img src="img/pared/on_castro.webp?7" alt="" loading="lazy" draggable="false" style="left:-16.7px;top:-16.3px;width:396.8px"></a><a class="m-cin" href="https://www.youtube.com/@BreakdownSessionsTV" target="_blank" rel="noopener" aria-label="YouTube" style="left:1626px;top:939px;width:295px;height:93px"><i style="background:#ff3b30;clip-path:polygon(8px 9px,285px 6px,287px 86px,10px 87px)"></i></a><a class="m-cin" href="https://www.instagram.com/breakdown.sessions" target="_blank" rel="noopener" aria-label="Instagram" style="left:1636px;top:1032px;width:295px;height:101px"><i style="background:#ff5fa8;clip-path:polygon(9px 6px,287px 16px,286px 95px,8px 84px)"></i></a><a class="m-cin" href="https://www.facebook.com/profile.php?id=61597679288218" target="_blank" rel="noopener" aria-label="Facebook" style="left:1626px;top:1131px;width:294px;height:94px"><i style="background:#5b9bff;clip-path:polygon(8px 6px,285px 9px,286px 88px,9px 84px)"></i></a><a class="m-cin" href="mailto:breakdownsessionspod@gmail.com" aria-label="Escríbenos por correo" data-len="Email us" style="left:1628px;top:1222px;width:306px;height:106px"><i style="background:#ffab3d;clip-path:polygon(10px 6px,298px 21px,296px 100px,8px 84px)"></i></a><img class="m-cab" data-n="apple" src="img/pared/c_apple.webp" alt="" loading="lazy" draggable="false" style="left:447.2px;top:563.2px;width:1552.8px"><img class="m-cab on" data-n="spotify" src="img/pared/c_spotify.webp" alt="" loading="lazy" draggable="false" style="left:818.4px;top:565.6px;width:1181.6px"><img class="m-cab" data-n="amazon" src="img/pared/c_amazon.webp" alt="" loading="lazy" draggable="false" style="left:1179.2px;top:564.8px;width:820.8px"><img class="m-cab" data-n="ivoox" src="img/pared/c_ivoox.webp" alt="" loading="lazy" draggable="false" style="left:444.8px;top:930.4px;width:1555.2px"><img class="m-cab" data-n="pocket" src="img/pared/c_pocket.webp" alt="" loading="lazy" draggable="false" style="left:818.4px;top:928.8px;width:1181.6px"><img class="m-cab" data-n="iheart" src="img/pared/c_iheart.webp" alt="" loading="lazy" draggable="false" style="left:1180.8px;top:930.4px;width:819.2px"><img class="m-cab" data-n="pandora" src="img/pared/c_pandora.webp" alt="" loading="lazy" draggable="false" style="left:494.4px;top:1298.4px;width:1505.6px"><img class="m-cab" data-n="castbox" src="img/pared/c_castbox.webp" alt="" loading="lazy" draggable="false" style="left:859.2px;top:1292.0px;width:1140.8px"><img class="m-cab" data-n="castro" src="img/pared/c_castro.webp" alt="" loading="lazy" draggable="false" style="left:1218.4px;top:1293.6px;width:781.6px">
+  <div class="m-fin"><p class="m-ley" data-en="Breakdown Sessions™ is a trademark of Hollow House Studios LLC.">Breakdown Sessions™ es una marca de Hollow House Studios LLC.</p><p class="m-cor">breakdownsessionspod@gmail.com</p></div>
+ </div>
+</section>
+<div class="marco" aria-hidden="true"></div>
+<audio id="audio" preload="none"></audio><script src="ini.js?v=1229s"></script><script src="g.js?v=1229s"></script></body></html>
