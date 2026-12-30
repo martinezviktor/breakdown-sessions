@@ -4,7 +4,7 @@
 const Q=location.search,fuera=()=>{I.remove();document.documentElement.classList.remove('con-ini');window.iniFin=1};
 if(/[?&]sin\b/.test(Q)||location.hash.length>1)return fuera();
 document.documentElement.classList.add('con-ini');I.style.animation='none';
-const COR=[8,12,13,14,14,12,12,10,9,8,8,8,7,5,3,3,4,5,5,6,5,5,4,6,4,3,4,4,2,3,2,2,4,5,4,4,3,1,1,1,3,3,3,2,1,2,3,3,4,4,6,6,6,5,5,5,4,3,2,2,0,1,2,2,4,4,5,7,6,5,7,7,8,7,5,6,7,7,8,7,6,4,4,6,7,6,4,4,4,4,3,5,7,8,9,7,6,6,6,6,5,6,7,8,8,5,4,3,1,0,-2,-3,-5,-8,-9,-9,-11,-10,-8,-6,-7,-6,-7,-7,-6,-4,-2,0,2,1,1,0,-2,-3,-3,-3,-3,-2,-2,-2,-4,-7,-9,-9,-8,-7,-5,-4,-6,-3,-2,1,1,3,1,1,1,0,-1,1,3,4,5,4,6,5,4,4,6,9,10,11,13,13,16,18,19,19,19,19,21,21,21,21,23,24,22,22,20,19,18,19,20,20,22,22,21,20,22,22,19,19,18,18,19,19,18,17,13,12,10,6,5,6,6,6,6,6,5,5,6,3,3,1,-1,0,1,1,2,1,2,3,2,1,0,-1,-2,-3,-3,-4,-5,-6,-7,-8,-7,-7,-5,-5,-3,-2,-2,-3,-3,0,0,0,1,0,-1,0,0,1,1,1,2,6,6,7,8,6,7,7,9,11,10,5,5,4,4,2,2,3,3,4,4,3,4,4,3,3,3,3,3,3,3,3,2,1,-2,-2,-3,-4,-5,-6,-6,-6,-8,-10,-11,-12,-13,-12,-12,-13,-14,-15,-15,-15,-15,-15,-15,-16,-16,-16,-16,-17,-17,-18,-20,-21,-22,-24,-23,-22,-21,-22,-23,-21,-23,-26,-27,-25,-23,-22,-22,-22,-22,-22,-24,-25,-26,-27,-27,-27,-26,-24,-22,-21,-20,-16,-15,-16,-16,-14,-10,-8,-8,-8,-7,-7,-6,-7,-10,-11,-11,-11,-11,-9,-9,-9,-9,-8,-9,-10,-11,-10,-9,-8,-5,-4,-4,-3,-3,0,1,5,4,4,5,8],T0=performance.now(),VE=1150,MAX=5200,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,logo=I.querySelector('img'),pap=new Image;pap.src='img/ini-papel.webp';
+const COR=[8,12,13,14,14,12,12,10,9,8,8,8,7,5,3,3,4,5,5,6,5,5,4,6,4,3,4,4,2,3,2,2,4,5,4,4,3,1,1,1,3,3,3,2,1,2,3,3,4,4,6,6,6,5,5,5,4,3,2,2,0,1,2,2,4,4,5,7,6,5,7,7,8,7,5,6,7,7,8,7,6,4,4,6,7,6,4,4,4,4,3,5,7,8,9,7,6,6,6,6,5,6,7,8,8,5,4,3,1,0,-2,-3,-5,-8,-9,-9,-11,-10,-8,-6,-7,-6,-7,-7,-6,-4,-2,0,2,1,1,0,-2,-3,-3,-3,-3,-2,-2,-2,-4,-7,-9,-9,-8,-7,-5,-4,-6,-3,-2,1,1,3,1,1,1,0,-1,1,3,4,5,4,6,5,4,4,6,9,10,11,13,13,16,18,19,19,19,19,21,21,21,21,23,24,22,22,20,19,18,19,20,20,22,22,21,20,22,22,19,19,18,18,19,19,18,17,13,12,10,6,5,6,6,6,6,6,5,5,6,3,3,1,-1,0,1,1,2,1,2,3,2,1,0,-1,-2,-3,-3,-4,-5,-6,-7,-8,-7,-7,-5,-5,-3,-2,-2,-3,-3,0,0,0,1,0,-1,0,0,1,1,1,2,6,6,7,8,6,7,7,9,11,10,5,5,4,4,2,2,3,3,4,4,3,4,4,3,3,3,3,3,3,3,3,2,1,-2,-2,-3,-4,-5,-6,-6,-6,-8,-10,-11,-12,-13,-12,-12,-13,-14,-15,-15,-15,-15,-15,-15,-16,-16,-16,-16,-17,-17,-18,-20,-21,-22,-24,-23,-22,-21,-22,-23,-21,-23,-26,-27,-25,-23,-22,-22,-22,-22,-22,-24,-25,-26,-27,-27,-27,-26,-24,-22,-21,-20,-16,-15,-16,-16,-14,-10,-8,-8,-8,-7,-7,-6,-7,-10,-11,-11,-11,-11,-9,-9,-9,-9,-8,-9,-10,-11,-10,-9,-8,-5,-4,-4,-3,-3,0,1,5,4,4,5,8],T0=performance.now(),VE=1300,MAX=5200,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,logo=I.querySelector('img'),pap=new Image;pap.src='img/ini-papel.webp';const arr=new Image;arr.src='img/ini-arrugas.webp';
 let ya=false,fija=false,cv,g,W,H,D,hojas,t1=0;
 const sem=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})(),fino=Array.from({length:4096},sem);
 // linea por donde se rompe: la misma forma del papel rasgado de la pagina, con fibra fina encima
@@ -21,21 +21,35 @@ function armar(){const r=I.getBoundingClientRect(),L=logo.getBoundingClientRect(
   k.save();k.clip();k.globalAlpha=.10;k.strokeStyle='#5a4a44';k.lineWidth=Math.max(1,D*.7);k.beginPath();for(let i=0;i<n;i+=Math.round(5*D)){const v=ne[i],w=(fino[i&4095]*.8+.2)*(ex[i]-ne[i]);k.moveTo(i,v);k.lineTo(i+(fino[i*7&4095]-.5)*6*D,v+w)}k.stroke();k.restore();
   k.save();tr(k,ne,sg);k.clip();k.drawImage(t,0,0);k.restore();
   const[s,z]=lienzo(W,H+2*M);z.shadowColor='rgba(0,0,0,.85)';z.shadowBlur=26*D;z.shadowOffsetY=(sg<0?13:-3)*D;z.drawImage(c,0,M);z.shadowColor='transparent';return[s,M]};
- hojas=[t,media(-1),media(1)];cv=document.createElement('canvas');cv.width=W;cv.height=H;g=cv.getContext('2d');g.drawImage(t,0,0);I.appendChild(cv);I.classList.add('va')}
-const sua=v=>v<0?0:v>1?1:v*v*(3-2*v);
-function cuadro(t){const s=(t-t1)/1000,paso=Math.max(3,Math.round(W/260));
- // 1) la rotura avanza de izquierda a derecha; 2) las dos mitades se van
- const av=Math.pow(Math.min(1,s/.62),1.7),xf=av*W*1.12,ab=Math.pow(Math.max(0,(s-.44)/.86),2.3),lejos=H*.62*ab,boca=H*.085*sua(s/.75);
- g.clearRect(0,0,W,H);const[t0,U,L]=hojas;
- for(const[[c,M],sg]of[[L,1],[U,-1]])for(let x=0;x<W&&x<xf;x+=paso){const u=(xf-x)/W,dy=sg*(boca*Math.pow(Math.min(1.3,u),1.35)+lejos*(1+.10*(.5-x/W)));if(Math.abs(dy)>H*.75)continue;const w=Math.min(paso,W-x);g.drawImage(c,x,0,w,c.height,x,dy-M,w,c.height)}
- if(xf<W)g.drawImage(t0,xf|0,0,W-(xf|0),H,xf|0,0,W-(xf|0),H);
- if(fija)return;if(lejos>H*.62*.96||s>1.5)return fin();requestAnimationFrame(cuadro)}
+ hojas=[t,media(-1),media(1),a,b];cv=document.createElement('canvas');cv.width=W;cv.height=H;g=cv.getContext('2d');g.drawImage(t,0,0);I.appendChild(cv);I.classList.add('va')}
+// movimiento a saltos, como papel animado a mano (stop motion): cada pose se queda quieta un momento y en tres se traba
+// [hasta donde va rota, cuanto abre, cuanto se han ido las mitades, cuantos tiempos dura]
+const PO=[[.13,.03,0,1],[.29,.09,0,1],[.33,.10,0,2],[.50,.22,0,1],[.65,.36,0,1],[.68,.38,0,2.4],[.90,.62,0,1],[1.14,.86,.02,1],[1.25,1,.07,1],[1.25,1.02,.095,2.4],[1.25,1.05,.21,1],[1.25,1,.35,1],[1.25,1,.39,1.6],[1.25,1,.60,1],[1.25,1,.84,1],[1.25,1,1.12,1]],UN=.092,FIN=PO.reduce((a,p)=>a+p[3],0)*UN;
+function pose(s){if(s<0)return[-1,1000+Math.floor(s/.19)];let a=0;for(let i=0;i<PO.length;i++){a+=PO[i][3]*UN;if(s<a)return[i,i]}return[PO.length,0]}
+let ult=null;
+function cuadro(t){const s=(t-t1)/1000,[n,m]=pose(s);if(n>=PO.length)return fin();
+ if(m!==ult){ult=m;pinta(n,m)}
+ if(!fija)requestAnimationFrame(cuadro)}
+function pinta(n,m){const al=k=>fino[(m*37+k*101+5)&4095]*2-1,q=D*(W/D<760?.62:1),paso=Math.max(3,Math.round(W/260)),[t0,U,L,ea,eb]=hojas,[xq,bo,le]=n<0?[0,0,0]:PO[n],xf=xq*W,boca=H*.10*bo,PU=n<0?0:Math.min(95*q,xf*.6);
+ g.clearRect(0,0,W,H);
+ // la hoja entera tambien tiembla un poquito
+ const ex=al(1)*4*q,ey=al(2)*3.2*q,es=al(3)*5*q;
+ for(const[[c,M],sg]of[[L,1],[U,-1]]){const k=sg<0?10:20,dx=n<7?ex:Math.round(al(k)*6*q),sh=n<7?es:al(k+1)*(16+60*le)*q,le2=le*(1+al(k+2)*.10),jy=n<7?ey:al(k+3)*5*q;
+  for(let x=0;x<W&&x<xf-PU;x+=paso){const u=(xf-x)/W,w=Math.min(paso,W-x),dy=sg*(boca*Math.pow(Math.min(1.3,u),1.35)+H*.60*le2)+(x/W-.5)*sh+jy;if(Math.abs(dy)<H*.8)g.drawImage(c,x,0,w,c.height,Math.round(x+dx),dy-M,w,c.height)}}
+ if(xf-PU<W)for(let x=n<0?0:Math.floor(Math.max(0,xf-PU)/paso)*paso;x<W;x+=paso){const w=Math.min(paso,W-x);g.drawImage(t0,x,0,w,H,Math.round(x+ex),(x/W-.5)*es+ey,w,H);}
+ // la punta de la rotura se va afinando
+ if(PU){const A=Math.max(0,Math.floor((xf-PU)/paso)*paso-1),Z=Math.min(W,Math.floor(xf)),bor=(x,l)=>{const h=(eb[x]-ea[x])*Math.pow(Math.min(1,Math.max(0,(xf-x)/PU)),.8);return(ea[x]+eb[x]-h)/2+(l?h:0)+(x/W-.5)*es+ey};if(Z>A)for(const[c,o]of[['rgba(0,0,0,.4)',4*q],['#ece9e0',0]]){g.beginPath();for(let x=A;x<=Z;x++)g.lineTo(x+ex,bor(x,0)+o);for(let x=Z;x>=A;x--)g.lineTo(x+ex,bor(x,1)+o);g.closePath();g.fillStyle=c;g.fill()}}
+ // arrugas y luz que cambian en cada pose, solo sobre el papel
+ g.globalCompositeOperation='source-atop';
+ if(arr.naturalWidth){const e=D*(W/D<760?.8:1.25),p=g.createPattern(arr,'repeat');g.save();g.globalAlpha=n<0?.55:.95;g.translate((al(5)+1)*(n<0?14:300)*D,(al(6)+1)*(n<0?14:300)*D);g.scale(e,e);g.fillStyle=p;g.fillRect(-900,-900,W/e+1800,H/e+1800);g.restore()}
+ const lu=al(7);g.globalAlpha=Math.abs(lu)*.05;g.fillStyle=lu>0?'#efe6da':'#000';g.fillRect(0,0,W,H);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
 let hecho=false;const oir=['pointerdown','keydown','wheel','touchmove'];
 function fin(){if(hecho)return;hecho=true;oir.forEach(e=>removeEventListener(e,salta,true));fuera()}
-function rompe(){if(t1)return;if(quieto){t1=1;I.classList.add('apaga');return setTimeout(fin,380)}try{armar()}catch(e){return fin()}t1=performance.now();requestAnimationFrame(cuadro);setTimeout(fin,2600)}
-function salta(){ya=true}
+let rompio=false;
+function rompe(){if(rompio)return;if(quieto){t1=1;I.classList.add('apaga');return setTimeout(fin,380)}if(!hojas)return fin();rompio=true;t1=performance.now();setTimeout(fin,3600)}
+function salta(){if(rompio&&performance.now()-t1>250)return fin();ya=true}
 oir.forEach(e=>addEventListener(e,salta,{capture:true,passive:true}));
-let lg=0;logo.decode().then(()=>{lg=performance.now();I.classList.add('ve')},()=>{lg=T0});
-if(/[?&]iniver/.test(Q)){window.iniVer=v=>{if(!hojas)armar();fija=true;t1=1;cuadro(1+v*1000)};return}
-(function espera(){const t=performance.now();if(t-T0>MAX&&!lg)return fin();if(lg&&(window.lista==1||t-T0>MAX)&&(ya||t-lg>VE))return rompe();setTimeout(espera,40)})();
+let lg=0;logo.decode().then(()=>{lg=performance.now();I.classList.add('ve');if(!quieto&&!fija)setTimeout(()=>{if(hecho||hojas)return;try{armar();t1=performance.now()+1e5;requestAnimationFrame(cuadro)}catch(e){}},260)},()=>{lg=T0});
+if(/[?&]iniver/.test(Q)){fija=true;window.iniVer=v=>{if(!hojas)armar();fija=true;t1=1;ult=null;cuadro(1+v*1000);return FIN};return}
+(function espera(){const t=performance.now();if(t-T0>MAX&&!lg)return fin();if(lg&&(window.lista==1||t-T0>MAX)&&(ya||t-lg>VE)&&(hojas||quieto||t-lg>2500))return rompe();setTimeout(espera,40)})();
 })();
