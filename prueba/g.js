@@ -1,7 +1,7 @@
 // Grabadora de Breakdown Sessions: las capas salen de la escena 3D (Cv.py) y aqui se mueven.
 const FEED='https://feeds.captivate.fm/breakdown-sessions/',$=i=>document.getElementById(i),q=new URLSearchParams(location.search),SIM=q.has('sim');
 // en telefono la grabadora es otra foto, vertical (CvT.py): cada grupo de piezas se corre y crece
-const QM='(max-width:760px),(orientation:portrait) and (max-width:1100px)',MOV=matchMedia(QM).matches,DIR=MOV?'img/tel/':'img/';document.body.classList.toggle('mov',MOV);$('base').src=DIR+'base.webp?3';
+const QM='(max-width:760px),(orientation:portrait) and (max-width:1100px)',MOV=matchMedia(QM).matches,DIR=MOV?'img/tel/':'img/';document.body.classList.toggle('mov',MOV);$('base').src=DIR+'base.webp?4';
 const pr=MOV?(x,y,z)=>{const s=2200/(36/32*(47-z));return[500+s*x,1100-s*(y+13.4),s]}:(x,y,z)=>{const s=2000/(36/32*(30-z));return[1000+s*x,600+186.667-s*(y+2.6),s]};
 const TF=MOV?{v0:[-9.85,-3.3,-5.35,-17.05,2.1],v1:[-6.05,-3.3,5.35,-17.05,2.1],t:[.14,-3.15,0,-23,2.5],p:[6.15,-3.15,-5.6,-30.55,2.15],l:[8.25,-3.15,0,-30.55,2.15]}:{},KR=MOV?1.5:1;
 const tf=(g,x,y,z)=>{const t=TF[g];return t?[t[2]+t[4]*(x-t[0]),t[3]+t[4]*(y-t[1]),.19*(1-t[4])+t[4]*z,t[4]]:[x,y,z,1]},cg=(e,g,x,y,z,w,h)=>{const[X,Y,Z,q]=tf(g,x,y,z);caja(e,X,Y,Z,w*q,h*q)};
@@ -151,7 +151,7 @@ function dibujar(){if(!IM.metal0)return;const g=cv.g;c.setTransform(1,0,0,1,0,0)
 let ult=0;function rueda(t){const dt=Math.min(.05,(t-ult)/1000||0);ult=t;paso(dt);dibujar();requestAnimationFrame(rueda)}
 // con mala senal cada archivo se vuelve a pedir antes de darse por vencido
 const otra=async(f,n=4)=>{for(let j=1;;j++)try{return await f()}catch(e){if(j>=n)throw e;await new Promise(r=>setTimeout(r,350*j*j))}},pide=u=>otra(async()=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r});
-const im=n=>otra(()=>new Promise((r,e)=>{const i=new Image;i.onload=()=>r(IM[n]=i);i.onerror=e;i.src=(n.startsWith('hub')?'img/':DIR)+n+'.webp?3'}));
+const im=n=>otra(()=>new Promise((r,e)=>{const i=new Image;i.onload=()=>r(IM[n]=i);i.onerror=e;i.src=(n.startsWith('hub')?'img/':DIR)+n+'.webp?4'}));
 addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG'||!i.src)return;const n=+(i.dataset.r||0)+1;if(n>3)return;i.dataset.r=n;setTimeout(()=>{const u=i.src;i.src='';i.src=u},400*n*n)},true);
 (async()=>{CP=await(await pide(DIR+'capas.json')).json();teclas.forEach((t,n)=>n==2?recorte(t,-3.1+n*1.62,MOV?-3.42:-3.6,1.6,MOV?2.4:2.8,'t'):recorte(t,-3.1+n*1.62,-3.15,1.6,1.84,'t'));recorte($('piloto'),8.25,-3.15,.86,.86,'l');ubicarPiso(await(await pide(DIR+'piso.json')).json());ubicarBaul(await(await pide(DIR+'baul/baul.json')).json());if(MOV)ubicarPared(await(await pide(DIR+'pared/pared.json')).json());medir();volumen(FIJO?10:7);idioma();
  await Promise.all(['metal0','metal1','pack0','pack1','hub0','hub1','abajo','suena'].map(im));

@@ -33,9 +33,9 @@ html{scroll-behavior:smooth;scrollbar-width:none}html::-webkit-scrollbar{display
 .vu i{position:absolute;width:2.6px;margin-left:-1.3px;background:#161210;border-radius:2px;transform-origin:50% 100%;box-shadow:5px 3px 4px #0005}
 .carrete{border-radius:50%;cursor:grab;touch-action:none}.carrete:active{cursor:grabbing}
 .tecla,.piloto{padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tecla::before,.piloto{background:url(img/abajo.webp?3) no-repeat}
+.tecla::before,.piloto{background:url(img/abajo.webp?4) no-repeat}
 .tecla.play::before{-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
-.tecla.play::before,.piloto{background-image:url(img/suena.webp?3)}
+.tecla.play::before,.piloto{background-image:url(img/suena.webp?4)}
 .piloto{border-radius:50%;pointer-events:none;opacity:0;transition:opacity .18s}
 .tecla::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .07s;background-size:var(--bs);background-position:var(--bp)}
 .tecla.on::before,.tecla:active::before{opacity:1}
@@ -114,7 +114,7 @@ html{scroll-behavior:smooth;scrollbar-width:none}html::-webkit-scrollbar{display
 #menu{display:none}
 .mov .escena{width:1000px;height:2200px}.mov .base{width:1000px;height:2200px}
 .mov .marco{border-width:8px}
-.mov .tecla::before,.mov .piloto{background-image:url(img/tel/abajo.webp?3)}.mov .tecla.play::before,.mov .piloto{background-image:url(img/tel/suena.webp?3)}
+.mov .tecla::before,.mov .piloto{background-image:url(img/tel/abajo.webp?4)}.mov .tecla.play::before,.mov .piloto{background-image:url(img/tel/suena.webp?4)}
 .mov .hoja{padding:20px 40px 18px}.mov .h-sesion{font-size:34px}.mov .h-pie{font-size:32px}
 .mov .carrete{touch-action:pan-y}
 .mov .nav{padding:16px 22px 40px 18px;align-items:center;z-index:6}.mov .nav img{width:66px}
