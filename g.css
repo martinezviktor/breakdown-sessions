@@ -163,3 +163,7 @@ body:not(.mov) .nav a{font-size:max(21px,.95vw)}
 .invita .tecla.play::after{opacity:1;animation:respira 3.4s ease-in-out infinite}
 @keyframes respira{0%,100%{opacity:.12}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.invita .tecla.play::after{animation:none;opacity:.7}}
+.h-pie.con-dale{display:flex;align-items:baseline;gap:.5em;white-space:nowrap}
+.dale{position:relative;font-family:'Permanent Marker',cursive;color:#7b2560;font-size:1.02em;line-height:1;transform:rotate(-1.2deg)}
+.dale::after{content:'';position:absolute;left:0;right:0;top:94%;height:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 7' preserveAspectRatio='none'%3E%3Cpath d='M2 5C60 2 120 3 180 3.6S270 3 298 1.6' fill='none' stroke='%237b2560' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100%}
+body:not(.mov) .h-pie.con-dale{gap:.4em}body:not(.mov) .dale{font-size:.93em}
