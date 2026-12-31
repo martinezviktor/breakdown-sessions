@@ -24,7 +24,7 @@ html{scroll-behavior:smooth;scrollbar-width:none}html::-webkit-scrollbar{display
 .escena>*{position:absolute}
 .base{left:0;top:0;width:2000px;height:1200px;pointer-events:none}
 #cinta{pointer-events:none}
-.hoja{transform:translate(-50%,-50%) rotate(.8deg);padding:26px 34px 22px;color:#17130f;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;transition:opacity .22s}
+.hoja{transform:translate(-50%,-50%) rotate(.8deg);padding:26px 34px 29px;color:#17130f;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;transition:opacity .22s}
 .hoja.cambia{opacity:0}
 .h-sesion{font-size:25px;line-height:1.1;font-style:italic;color:#6d4a66}
 .h-titulo{font-weight:500;line-height:1;letter-spacing:-.012em;text-wrap:balance;max-width:100%}
@@ -115,7 +115,7 @@ html{scroll-behavior:smooth;scrollbar-width:none}html::-webkit-scrollbar{display
 .mov .escena{width:1000px;height:2200px}.mov .base{width:1000px;height:2200px}
 .mov .marco{border-width:8px;border-image-width:8px;border-image-slice:16}
 .mov .tecla::before,.mov .piloto{background-image:url(img/tel/abajo.webp?6)}.mov .tecla.play::before,.mov .piloto{background-image:url(img/tel/suena.webp?6)}
-.mov .hoja{padding:20px 40px 18px}.mov .h-sesion{font-size:34px}.mov .h-pie{font-size:32px}
+.mov .hoja{padding:22px 40px 26px}.mov .h-sesion{font-size:34px}.mov .h-pie{font-size:32px}
 .mov .carrete{touch-action:pan-y}
 .mov .nav{padding:16px 22px 40px 18px;align-items:center;z-index:6}.mov .nav img{width:66px}
 .mov #menu{display:block;border:0;background:none;color:#ede9e1;font:21px/1 'EB Garamond',serif;padding:14px 4px 14px 14px;pointer-events:auto;position:relative;z-index:2;-webkit-tap-highlight-color:transparent}
@@ -156,3 +156,10 @@ body:not(.mov) .nav a{font-size:max(21px,.95vw)}
 @media (max-aspect-ratio:1/1){.ini img{width:80%;height:auto}}
 @keyframes iniFuera{to{opacity:0;visibility:hidden}}
 .marco::before{content:'';position:absolute;inset:-14px;border:14px solid #ece9e0;z-index:-1}.mov .marco::before{inset:-8px;border-width:8px}
+
+/* invitacion: la tecla PLAY respira con luz mientras espera el ultimo episodio (Vic, 31 dic) */
+.tecla.play::after{content:'';position:absolute;inset:3.4% 3% 36.5% 2%;border-radius:9px;pointer-events:none;opacity:0;transition:opacity .5s;mix-blend-mode:screen;background:radial-gradient(circle,#ffc47acc,#e58fd055 60%,#c060b022);box-shadow:0 0 26px 7px #f0a8e0cc,0 0 90px 26px #d070c088}
+.mov .tecla.play::after{inset:3.2% 3.5% 25.5% 4.5%}
+.invita .tecla.play::after{opacity:1;animation:respira 3.4s ease-in-out infinite}
+@keyframes respira{0%,100%{opacity:.12}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.invita .tecla.play::after{animation:none;opacity:.7}}
